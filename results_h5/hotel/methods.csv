@@ -1,0 +1,7 @@
+method,horizon_steps,K,mean_error_m,rmse_m,median_error_m,max_error_m,pct_better_than_baseline,pct_rows_better_than_baseline
+Constant velocity,5,,0.2938,0.3849,0.2532,1.6434,0.0,0.0
+RAG,5,60,0.28,0.365,0.2322,1.4429,4.68,53.1
+RNN (motion only),5,,0.236,0.3265,0.1735,1.5385,19.68,56.8
+RNN (motion + social),5,,0.2525,0.3413,0.1948,1.6542,14.04,54.95
+LSTM (motion only),5,,0.2578,0.3521,0.201,1.5623,12.27,55.17
+LSTM (motion + social),5,,0.26,0.3516,0.2081,1.5043,11.5,54.08

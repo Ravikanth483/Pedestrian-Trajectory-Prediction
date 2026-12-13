@@ -1,0 +1,79 @@
+comparison,gain_mm,ci_low_mm,ci_high_mm,real,dataset
+RAG vs Constant velocity,51.316,27.936,78.922,YES,eth
+RNN (motion only) vs Constant velocity,79.611,47.378,114.587,YES,eth
+RNN (motion + social) vs Constant velocity,85.832,49.791,125.75,YES,eth
+LSTM (motion only) vs Constant velocity,84.489,54.598,118.13,YES,eth
+LSTM (motion + social) vs Constant velocity,89.052,55.487,127.632,YES,eth
+RNN (motion only) vs RAG,28.295,1.628,54.845,YES,eth
+RNN (motion + social) vs RAG,34.516,6.654,62.617,YES,eth
+LSTM (motion only) vs RAG,33.173,8.541,57.739,YES,eth
+LSTM (motion + social) vs RAG,37.737,12.308,63.269,YES,eth
+RNN (motion only) vs RNN (motion + social),-6.221,-28.559,15.533,NO,eth
+LSTM (motion only) vs LSTM (motion + social),-4.564,-21.943,11.424,NO,eth
+RNN (motion only) vs LSTM (motion only),-4.878,-15.048,5.613,NO,eth
+RNN (motion + social) vs LSTM (motion + social),-3.221,-16.687,10.683,NO,eth
+RAG vs Constant velocity,13.752,5.685,21.395,YES,hotel
+RNN (motion only) vs Constant velocity,57.811,31.748,81.432,YES,hotel
+RNN (motion + social) vs Constant velocity,41.257,18.732,61.857,YES,hotel
+LSTM (motion only) vs Constant velocity,36.048,13.895,56.708,YES,hotel
+LSTM (motion + social) vs Constant velocity,33.798,11.271,54.452,YES,hotel
+RNN (motion only) vs RAG,44.059,21.917,63.655,YES,hotel
+RNN (motion + social) vs RAG,27.505,8.736,45.159,YES,hotel
+LSTM (motion only) vs RAG,22.296,4.527,39.386,YES,hotel
+LSTM (motion + social) vs RAG,20.046,1.685,37.306,YES,hotel
+RNN (motion only) vs RNN (motion + social),16.554,9.441,23.734,YES,hotel
+LSTM (motion only) vs LSTM (motion + social),2.25,-2.915,7.756,NO,hotel
+RNN (motion only) vs LSTM (motion only),21.763,13.207,29.74,YES,hotel
+RNN (motion + social) vs LSTM (motion + social),7.459,0.386,14.931,YES,hotel
+RAG vs Constant velocity,6.88,1.886,12.106,YES,univ1
+RNN (motion only) vs Constant velocity,12.34,6.871,18.226,YES,univ1
+RNN (motion + social) vs Constant velocity,6.649,-0.78,14.412,NO,univ1
+LSTM (motion only) vs Constant velocity,11.575,6.217,17.53,YES,univ1
+LSTM (motion + social) vs Constant velocity,7.054,0.401,14.026,YES,univ1
+RNN (motion only) vs RAG,5.46,1.672,9.23,YES,univ1
+RNN (motion + social) vs RAG,-0.231,-3.739,3.534,NO,univ1
+LSTM (motion only) vs RAG,4.695,0.613,8.732,YES,univ1
+LSTM (motion + social) vs RAG,0.174,-2.981,3.6,NO,univ1
+RNN (motion only) vs RNN (motion + social),5.691,1.559,10.223,YES,univ1
+LSTM (motion only) vs LSTM (motion + social),4.521,0.162,9.233,YES,univ1
+RNN (motion only) vs LSTM (motion only),0.765,-1.506,2.935,NO,univ1
+RNN (motion + social) vs LSTM (motion + social),-0.405,-2.58,1.908,NO,univ1
+RAG vs Constant velocity,11.174,6.363,16.231,YES,univ3
+RNN (motion only) vs Constant velocity,19.197,11.911,27.033,YES,univ3
+RNN (motion + social) vs Constant velocity,11.483,3.232,19.813,YES,univ3
+LSTM (motion only) vs Constant velocity,13.921,7.222,21.012,YES,univ3
+LSTM (motion + social) vs Constant velocity,13.812,7.707,20.523,YES,univ3
+RNN (motion only) vs RAG,8.024,1.553,14.323,YES,univ3
+RNN (motion + social) vs RAG,0.309,-4.624,5.41,NO,univ3
+LSTM (motion only) vs RAG,2.747,-3.93,9.2,NO,univ3
+LSTM (motion + social) vs RAG,2.638,-1.441,6.753,NO,univ3
+RNN (motion only) vs RNN (motion + social),7.715,1.867,13.592,YES,univ3
+LSTM (motion only) vs LSTM (motion + social),0.109,-5.328,5.458,NO,univ3
+RNN (motion only) vs LSTM (motion only),5.277,2.04,8.669,YES,univ3
+RNN (motion + social) vs LSTM (motion + social),-2.329,-6.485,2.062,NO,univ3
+RAG vs Constant velocity,4.623,2.088,7.095,YES,zara1
+RNN (motion only) vs Constant velocity,19.067,10.573,27.487,YES,zara1
+RNN (motion + social) vs Constant velocity,16.019,7.797,24.261,YES,zara1
+LSTM (motion only) vs Constant velocity,19.71,10.521,28.811,YES,zara1
+LSTM (motion + social) vs Constant velocity,15.779,8.381,22.428,YES,zara1
+RNN (motion only) vs RAG,14.444,7.861,20.913,YES,zara1
+RNN (motion + social) vs RAG,11.396,4.958,17.475,YES,zara1
+LSTM (motion only) vs RAG,15.087,7.724,22.364,YES,zara1
+LSTM (motion + social) vs RAG,11.156,5.852,15.964,YES,zara1
+RNN (motion only) vs RNN (motion + social),3.048,-0.801,7.009,NO,zara1
+LSTM (motion only) vs LSTM (motion + social),3.931,-0.611,9.084,NO,zara1
+RNN (motion only) vs LSTM (motion only),-0.643,-3.673,2.151,NO,zara1
+RNN (motion + social) vs LSTM (motion + social),0.24,-3.008,3.852,NO,zara1
+RAG vs Constant velocity,-4.935,-9.173,5.424,NO,zara2
+RNN (motion only) vs Constant velocity,13.067,0.273,47.038,YES,zara2
+RNN (motion + social) vs Constant velocity,-17.64,-42.879,45.012,NO,zara2
+LSTM (motion only) vs Constant velocity,18.918,6.643,52.342,YES,zara2
+LSTM (motion + social) vs Constant velocity,-1.567,-20.577,46.52,NO,zara2
+RNN (motion only) vs RAG,18.002,8.955,41.861,YES,zara2
+RNN (motion + social) vs RAG,-12.705,-33.603,39.414,NO,zara2
+LSTM (motion only) vs RAG,23.854,14.896,46.531,YES,zara2
+LSTM (motion + social) vs RAG,3.368,-11.803,42.111,NO,zara2
+RNN (motion only) vs RNN (motion + social),30.707,0.278,43.675,YES,zara2
+LSTM (motion only) vs LSTM (motion + social),20.485,1.849,28.612,YES,zara2
+RNN (motion only) vs LSTM (motion only),-5.851,-8.738,-1.049,YES,zara2
+RNN (motion + social) vs LSTM (motion + social),-16.073,-22.488,0.121,NO,zara2

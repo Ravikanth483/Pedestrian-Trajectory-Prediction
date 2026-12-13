@@ -1,0 +1,14 @@
+comparison,gain_mm,ci_low_mm,ci_high_mm,real
+RAG vs Constant velocity,11.174,6.363,16.231,YES
+RNN (motion only) vs Constant velocity,19.197,11.911,27.033,YES
+RNN (motion + social) vs Constant velocity,11.483,3.232,19.813,YES
+LSTM (motion only) vs Constant velocity,13.921,7.222,21.012,YES
+LSTM (motion + social) vs Constant velocity,13.812,7.707,20.523,YES
+RNN (motion only) vs RAG,8.024,1.553,14.323,YES
+RNN (motion + social) vs RAG,0.309,-4.624,5.41,NO
+LSTM (motion only) vs RAG,2.747,-3.93,9.2,NO
+LSTM (motion + social) vs RAG,2.638,-1.441,6.753,NO
+RNN (motion only) vs RNN (motion + social),7.715,1.867,13.592,YES
+LSTM (motion only) vs LSTM (motion + social),0.109,-5.328,5.458,NO
+RNN (motion only) vs LSTM (motion only),5.277,2.04,8.669,YES
+RNN (motion + social) vs LSTM (motion + social),-2.329,-6.485,2.062,NO

@@ -1,0 +1,18 @@
+# macOS and Jupyter
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+
+# Word files and their lock files (the report is shared separately)
+*.docx
+~$*
+
+# Logs
+*.log
+run_h5_log.txt
+
+# Optional next-step run, not used in the final report
+results_h1/
+
+# Saved retrieval index (pickle): tied to the scikit-learn version, not needed to check results
+*.pkl
