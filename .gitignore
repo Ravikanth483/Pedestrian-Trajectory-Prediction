@@ -16,3 +16,6 @@ results_h1/
 
 # Saved retrieval index (pickle): tied to the scikit-learn version, not needed to check results
 *.pkl
+
+# Quick code checks of the window experiment (--quick): not results
+*_QUICK_TEST/

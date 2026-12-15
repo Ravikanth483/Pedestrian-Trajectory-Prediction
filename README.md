@@ -45,6 +45,7 @@ Main findings:
 | `neo4j/queries.cypher` | Seven queries: checks, one pedestrian's path and final prediction, per-pedestrian summaries |
 | `raw/` | The ETH/UCY annotation files (frame, pedestrian id, x, y) |
 | `results_h5/` | Outputs of the final run (one folder per dataset plus the combined tables) |
+| `results_window_horizon/` | Outputs of the history window x horizon experiment (see below) |
 | `figures/` | The figures used in the report |
 
 ## How to run
@@ -76,6 +77,43 @@ Each run writes `results_h5/<dataset>/`:
 - `features.csv`
 
 The combined tables are `results_h5/all_datasets_methods.csv` and `results_h5/all_datasets_comparisons.csv`.
+
+## Extra experiment: history window x horizon
+
+Question: does a longer history separate the RNN from the LSTM? `run_dataset.py --window-experiment`
+repeats the comparison for history windows of **8, 16, 32 and 64 rows** (8 is the window used above) and
+horizons of **5, 15, 25, 35 and 50 steps** (2 to 20 seconds), on all six datasets, for CV, RAG and the four networks.
+
+- One person-level split per dataset (test 20%, seed 42; validation 15% of the rest, seed 0), shared by every cell.
+- For a given horizon, every method and window is scored on the same rows. A window reaches back up to W rows;
+  frames before a person appears are zeros with a valid flag of 0, so the window changes only how much history
+  a network may see. `mean_history_rows` records how much it actually saw.
+- RAG has no window; its K is chosen for each horizon on the validation pedestrians.
+- Paired 95% person-level intervals for RNN vs LSTM (for each input set) and motion only vs motion + social.
+- Cells with fewer than 5 test pedestrians are skipped: 92 of the 120 cells were run.
+
+```bash
+python run_dataset.py --window-experiment              # all six datasets (several hours on a laptop CPU)
+python run_dataset.py --window-experiment --plot-only  # redraw the figures from the saved results
+```
+
+The run is resumable: finished cells are kept, so the same command continues after an interruption.
+Outputs in `results_window_horizon/`: `results_comparison.csv` (mean error, RMSE and median for every
+dataset x window x horizon x method), `comparisons.csv` (paired gains with 95% intervals),
+`data_availability.csv` (rows and pedestrians per dataset and horizon) and `figures/` (two figures per dataset).
+
+Findings:
+
+- A longer window does not separate RNN and LSTM. Real differences between the motion-only networks:
+  8, 7, 5 and 6 of 23 cells for windows 8, 16, 32 and 64, with no consistent winner (RNN 17, LSTM 9).
+- At a 5-step horizon the window changes errors by about 1 cm or less on every dataset.
+- At long horizons on Univ1 and Univ3, where people have long histories, errors are lower with longer windows
+  (e.g. Univ3 at 35 steps, LSTM motion only: 3.87 m with 8 rows, 3.45 m with 64), but not consistently, and
+  windows were not compared with each other statistically.
+- On ETH, Hotel and Zara1 most people have only about 7-15 earlier rows, so longer windows add little.
+- Motion only beats motion + social in 80 of the 82 real differences.
+- Some cells have few test pedestrians (for example Hotel at 25 steps: 5), and many tests are made
+  (368), so single significant cells should be read with caution.
 
 ## Neo4j (storing and viewing the predictions)
 

@@ -1,0 +1,369 @@
+dataset,horizon,test_rows,test_people,train_rows,window,mean_history_rows,comparison,gain_mm,ci_low_mm,ci_high_mm,real
+eth,5,665,65,2716,8,5.3,RNN (motion only) vs LSTM (motion only),20.537,3.819,37.486,YES
+eth,5,665,65,2716,8,5.3,RNN (motion + social) vs LSTM (motion + social),-3.111,-16.85,10.492,NO
+eth,5,665,65,2716,8,5.3,RNN (motion only) vs RNN (motion + social),20.597,-3.193,43.403,NO
+eth,5,665,65,2716,8,5.3,LSTM (motion only) vs LSTM (motion + social),-3.051,-19.139,11.716,NO
+eth,5,665,65,2716,16,6.5,RNN (motion only) vs LSTM (motion only),29.041,9.764,49.905,YES
+eth,5,665,65,2716,16,6.5,RNN (motion + social) vs LSTM (motion + social),-6.837,-20.307,6.241,NO
+eth,5,665,65,2716,16,6.5,RNN (motion only) vs RNN (motion + social),31.65,8.201,57.517,YES
+eth,5,665,65,2716,16,6.5,LSTM (motion only) vs LSTM (motion + social),-4.228,-24.645,14.914,NO
+eth,5,665,65,2716,32,7.3,RNN (motion only) vs LSTM (motion only),23.561,4.425,43.25,YES
+eth,5,665,65,2716,32,7.3,RNN (motion + social) vs LSTM (motion + social),-17.353,-30.744,-4.973,YES
+eth,5,665,65,2716,32,7.3,RNN (motion only) vs RNN (motion + social),39.646,12.561,66.736,YES
+eth,5,665,65,2716,32,7.3,LSTM (motion only) vs LSTM (motion + social),-1.268,-22.656,20.039,NO
+eth,5,665,65,2716,64,7.7,RNN (motion only) vs LSTM (motion only),25.172,2.019,49.282,YES
+eth,5,665,65,2716,64,7.7,RNN (motion + social) vs LSTM (motion + social),-11.011,-24.46,0.77,NO
+eth,5,665,65,2716,64,7.7,RNN (motion only) vs RNN (motion + social),32.32,4.419,64.7,YES
+eth,5,665,65,2716,64,7.7,LSTM (motion only) vs LSTM (motion + social),-3.864,-24.848,16.677,NO
+eth,15,109,22,525,8,4.9,RNN (motion only) vs LSTM (motion only),-125.151,-198.699,69.743,NO
+eth,15,109,22,525,8,4.9,RNN (motion + social) vs LSTM (motion + social),229.753,36.327,586.709,YES
+eth,15,109,22,525,8,4.9,RNN (motion only) vs RNN (motion + social),405.425,102.711,973.389,YES
+eth,15,109,22,525,8,4.9,LSTM (motion only) vs LSTM (motion + social),760.329,324.957,1610.806,YES
+eth,15,109,22,525,16,7.6,RNN (motion only) vs LSTM (motion only),-47.154,-168.671,200.131,NO
+eth,15,109,22,525,16,7.6,RNN (motion + social) vs LSTM (motion + social),247.394,55.263,589.958,YES
+eth,15,109,22,525,16,7.6,RNN (motion only) vs RNN (motion + social),498.708,67.636,1267.935,YES
+eth,15,109,22,525,16,7.6,LSTM (motion only) vs LSTM (motion + social),793.255,214.796,1935.041,YES
+eth,15,109,22,525,32,10.8,RNN (motion only) vs LSTM (motion only),43.366,-90.422,262.491,NO
+eth,15,109,22,525,32,10.8,RNN (motion + social) vs LSTM (motion + social),311.686,78.62,746.076,YES
+eth,15,109,22,525,32,10.8,RNN (motion only) vs RNN (motion + social),370.822,-97.245,1189.735,NO
+eth,15,109,22,525,32,10.8,LSTM (motion only) vs LSTM (motion + social),639.141,83.31,1704.789,YES
+eth,15,109,22,525,64,11.6,RNN (motion only) vs LSTM (motion only),90.102,-14.304,278.768,NO
+eth,15,109,22,525,64,11.6,RNN (motion + social) vs LSTM (motion + social),298.055,81.296,653.7,YES
+eth,15,109,22,525,64,11.6,RNN (motion only) vs RNN (motion + social),446.699,-76.468,1370.031,NO
+eth,15,109,22,525,64,11.6,LSTM (motion only) vs LSTM (motion + social),654.651,58.736,1792.715,YES
+hotel,5,729,62,3596,8,5.8,RNN (motion only) vs LSTM (motion only),6.126,0.374,11.743,YES
+hotel,5,729,62,3596,8,5.8,RNN (motion + social) vs LSTM (motion + social),4.537,-0.276,9.346,NO
+hotel,5,729,62,3596,8,5.8,RNN (motion only) vs RNN (motion + social),15.852,7.229,23.751,YES
+hotel,5,729,62,3596,8,5.8,LSTM (motion only) vs LSTM (motion + social),14.263,5.781,22.428,YES
+hotel,5,729,62,3596,16,8.2,RNN (motion only) vs LSTM (motion only),15.139,5.919,24.17,YES
+hotel,5,729,62,3596,16,8.2,RNN (motion + social) vs LSTM (motion + social),4.403,-1.525,10.028,NO
+hotel,5,729,62,3596,16,8.2,RNN (motion only) vs RNN (motion + social),19.647,10.022,28.641,YES
+hotel,5,729,62,3596,16,8.2,LSTM (motion only) vs LSTM (motion + social),8.912,1.594,16.211,YES
+hotel,5,729,62,3596,32,9.9,RNN (motion only) vs LSTM (motion only),7.991,-0.001,16.882,NO
+hotel,5,729,62,3596,32,9.9,RNN (motion + social) vs LSTM (motion + social),0.414,-4.787,5.926,NO
+hotel,5,729,62,3596,32,9.9,RNN (motion only) vs RNN (motion + social),19.768,10.328,28.697,YES
+hotel,5,729,62,3596,32,9.9,LSTM (motion only) vs LSTM (motion + social),12.191,1.093,22.745,YES
+hotel,5,729,62,3596,64,10.6,RNN (motion only) vs LSTM (motion only),13.751,5.537,22.109,YES
+hotel,5,729,62,3596,64,10.6,RNN (motion + social) vs LSTM (motion + social),-0.073,-4.67,4.395,NO
+hotel,5,729,62,3596,64,10.6,RNN (motion only) vs RNN (motion + social),20.218,11.223,28.685,YES
+hotel,5,729,62,3596,64,10.6,LSTM (motion only) vs LSTM (motion + social),6.395,-1.124,14.361,NO
+hotel,15,248,27,1442,8,5.5,RNN (motion only) vs LSTM (motion only),-27.611,-53.072,-3.942,YES
+hotel,15,248,27,1442,8,5.5,RNN (motion + social) vs LSTM (motion + social),-10.322,-85.168,70.135,NO
+hotel,15,248,27,1442,8,5.5,RNN (motion only) vs RNN (motion + social),72.513,-6.1,143.589,NO
+hotel,15,248,27,1442,8,5.5,LSTM (motion only) vs LSTM (motion + social),89.803,45.143,143.759,YES
+hotel,15,248,27,1442,16,8.2,RNN (motion only) vs LSTM (motion only),-32.871,-75.192,-0.911,YES
+hotel,15,248,27,1442,16,8.2,RNN (motion + social) vs LSTM (motion + social),-9.12,-89.012,70.963,NO
+hotel,15,248,27,1442,16,8.2,RNN (motion only) vs RNN (motion + social),68.736,-5.924,140.979,NO
+hotel,15,248,27,1442,16,8.2,LSTM (motion only) vs LSTM (motion + social),92.487,44.441,135.923,YES
+hotel,15,248,27,1442,32,11.0,RNN (motion only) vs LSTM (motion only),-23.126,-66.502,5.115,NO
+hotel,15,248,27,1442,32,11.0,RNN (motion + social) vs LSTM (motion + social),-14.569,-78.563,52.826,NO
+hotel,15,248,27,1442,32,11.0,RNN (motion only) vs RNN (motion + social),68.866,-2.923,141.862,NO
+hotel,15,248,27,1442,32,11.0,LSTM (motion only) vs LSTM (motion + social),77.422,32.579,113.501,YES
+hotel,15,248,27,1442,64,11.7,RNN (motion only) vs LSTM (motion only),-21.038,-56.491,2.289,NO
+hotel,15,248,27,1442,64,11.7,RNN (motion + social) vs LSTM (motion + social),-10.971,-97.318,74.709,NO
+hotel,15,248,27,1442,64,11.7,RNN (motion only) vs RNN (motion + social),77.924,-4.071,158.839,NO
+hotel,15,248,27,1442,64,11.7,LSTM (motion only) vs LSTM (motion + social),87.991,39.212,129.157,YES
+hotel,25,89,5,570,8,6.6,RNN (motion only) vs LSTM (motion only),-8.249,-371.837,103.125,NO
+hotel,25,89,5,570,8,6.6,RNN (motion + social) vs LSTM (motion + social),-130.125,-211.754,-47.017,YES
+hotel,25,89,5,570,8,6.6,RNN (motion only) vs RNN (motion + social),68.511,-192.714,198.011,NO
+hotel,25,89,5,570,8,6.6,LSTM (motion only) vs LSTM (motion + social),-53.366,-167.109,50.742,NO
+hotel,25,89,5,570,16,10.9,RNN (motion only) vs LSTM (motion only),-337.488,-1277.441,-84.38,YES
+hotel,25,89,5,570,16,10.9,RNN (motion + social) vs LSTM (motion + social),-95.205,-156.301,38.374,NO
+hotel,25,89,5,570,16,10.9,RNN (motion only) vs RNN (motion + social),-107.293,-688.521,29.766,NO
+hotel,25,89,5,570,16,10.9,LSTM (motion only) vs LSTM (motion + social),134.991,4.312,627.294,YES
+hotel,25,89,5,570,32,15.0,RNN (motion only) vs LSTM (motion only),-257.2,-950.103,-78.193,YES
+hotel,25,89,5,570,32,15.0,RNN (motion + social) vs LSTM (motion + social),-161.641,-231.646,-77.746,YES
+hotel,25,89,5,570,32,15.0,RNN (motion only) vs RNN (motion + social),-31.618,-499.554,129.547,NO
+hotel,25,89,5,570,32,15.0,LSTM (motion only) vs LSTM (motion + social),63.941,-14.187,325.394,NO
+hotel,25,89,5,570,64,15.2,RNN (motion only) vs LSTM (motion only),-345.478,-1062.382,-136.056,YES
+hotel,25,89,5,570,64,15.2,RNN (motion + social) vs LSTM (motion + social),-252.038,-510.287,-163.754,YES
+hotel,25,89,5,570,64,15.2,RNN (motion only) vs RNN (motion + social),10.907,-388.291,113.485,NO
+hotel,25,89,5,570,64,15.2,LSTM (motion only) vs LSTM (motion + social),104.347,47.44,294.39,YES
+univ1,5,3834,83,15496,8,7.4,RNN (motion only) vs LSTM (motion only),0.902,-0.821,2.766,NO
+univ1,5,3834,83,15496,8,7.4,RNN (motion + social) vs LSTM (motion + social),2.14,-0.678,5.281,NO
+univ1,5,3834,83,15496,8,7.4,RNN (motion only) vs RNN (motion + social),4.102,0.252,7.632,YES
+univ1,5,3834,83,15496,8,7.4,LSTM (motion only) vs LSTM (motion + social),5.34,2.189,8.519,YES
+univ1,5,3834,83,15496,16,13.5,RNN (motion only) vs LSTM (motion only),2.84,1.19,4.649,YES
+univ1,5,3834,83,15496,16,13.5,RNN (motion + social) vs LSTM (motion + social),3.099,-0.515,7.11,NO
+univ1,5,3834,83,15496,16,13.5,RNN (motion only) vs RNN (motion + social),5.04,1.29,8.384,YES
+univ1,5,3834,83,15496,16,13.5,LSTM (motion only) vs LSTM (motion + social),5.298,2.268,8.585,YES
+univ1,5,3834,83,15496,32,22.4,RNN (motion only) vs LSTM (motion only),1.206,-0.242,2.752,NO
+univ1,5,3834,83,15496,32,22.4,RNN (motion + social) vs LSTM (motion + social),0.942,-1.572,3.626,NO
+univ1,5,3834,83,15496,32,22.4,RNN (motion only) vs RNN (motion + social),5.421,2.361,8.33,YES
+univ1,5,3834,83,15496,32,22.4,LSTM (motion only) vs LSTM (motion + social),5.157,2.264,8.266,YES
+univ1,5,3834,83,15496,64,31.8,RNN (motion only) vs LSTM (motion only),1.116,-0.289,2.642,NO
+univ1,5,3834,83,15496,64,31.8,RNN (motion + social) vs LSTM (motion + social),2.925,0.263,5.919,YES
+univ1,5,3834,83,15496,64,31.8,RNN (motion only) vs RNN (motion + social),2.386,-0.988,5.41,NO
+univ1,5,3834,83,15496,64,31.8,LSTM (motion only) vs LSTM (motion + social),4.194,1.078,7.255,YES
+univ1,15,3026,76,12355,8,7.3,RNN (motion only) vs LSTM (motion only),-18.934,-36.821,-4.614,YES
+univ1,15,3026,76,12355,8,7.3,RNN (motion + social) vs LSTM (motion + social),0.905,-14.489,16.024,NO
+univ1,15,3026,76,12355,8,7.3,RNN (motion only) vs RNN (motion + social),-2.99,-30.32,22.784,NO
+univ1,15,3026,76,12355,8,7.3,LSTM (motion only) vs LSTM (motion + social),16.849,-7.047,38.697,NO
+univ1,15,3026,76,12355,16,13.2,RNN (motion only) vs LSTM (motion only),-11.234,-28.291,3.619,NO
+univ1,15,3026,76,12355,16,13.2,RNN (motion + social) vs LSTM (motion + social),-7.432,-32.008,15.809,NO
+univ1,15,3026,76,12355,16,13.2,RNN (motion only) vs RNN (motion + social),13.516,-5.927,33.194,NO
+univ1,15,3026,76,12355,16,13.2,LSTM (motion only) vs LSTM (motion + social),17.318,-6.096,40.517,NO
+univ1,15,3026,76,12355,32,21.8,RNN (motion only) vs LSTM (motion only),12.935,-0.817,26.61,NO
+univ1,15,3026,76,12355,32,21.8,RNN (motion + social) vs LSTM (motion + social),-8.79,-32.797,13.566,NO
+univ1,15,3026,76,12355,32,21.8,RNN (motion only) vs RNN (motion + social),33.195,7.344,59.35,YES
+univ1,15,3026,76,12355,32,21.8,LSTM (motion only) vs LSTM (motion + social),11.47,-11.657,34.693,NO
+univ1,15,3026,76,12355,64,30.8,RNN (motion only) vs LSTM (motion only),-6.921,-21.305,6.924,NO
+univ1,15,3026,76,12355,64,30.8,RNN (motion + social) vs LSTM (motion + social),24.474,0.384,51.233,YES
+univ1,15,3026,76,12355,64,30.8,RNN (motion only) vs RNN (motion + social),10.866,-16.464,36.925,NO
+univ1,15,3026,76,12355,64,30.8,LSTM (motion only) vs LSTM (motion + social),42.261,18.558,65.299,YES
+univ1,25,2332,63,9645,8,7.3,RNN (motion only) vs LSTM (motion only),11.053,-33.694,66.981,NO
+univ1,25,2332,63,9645,8,7.3,RNN (motion + social) vs LSTM (motion + social),-21.793,-82.119,36.032,NO
+univ1,25,2332,63,9645,8,7.3,RNN (motion only) vs RNN (motion + social),51.124,-29.869,129.409,NO
+univ1,25,2332,63,9645,8,7.3,LSTM (motion only) vs LSTM (motion + social),18.279,-74.334,91.724,NO
+univ1,25,2332,63,9645,16,13.1,RNN (motion only) vs LSTM (motion only),-37.515,-87.268,16.224,NO
+univ1,25,2332,63,9645,16,13.1,RNN (motion + social) vs LSTM (motion + social),49.991,8.571,96.282,YES
+univ1,25,2332,63,9645,16,13.1,RNN (motion only) vs RNN (motion + social),-26.157,-113.396,50.548,NO
+univ1,25,2332,63,9645,16,13.1,LSTM (motion only) vs LSTM (motion + social),61.349,-39.983,149.329,NO
+univ1,25,2332,63,9645,32,21.5,RNN (motion only) vs LSTM (motion only),6.713,-98.903,99.1,NO
+univ1,25,2332,63,9645,32,21.5,RNN (motion + social) vs LSTM (motion + social),57.978,-12.202,135.386,NO
+univ1,25,2332,63,9645,32,21.5,RNN (motion only) vs RNN (motion + social),23.076,-110.081,149.393,NO
+univ1,25,2332,63,9645,32,21.5,LSTM (motion only) vs LSTM (motion + social),74.341,-91.896,267.79,NO
+univ1,25,2332,63,9645,64,30.3,RNN (motion only) vs LSTM (motion only),68.221,-61.68,208.879,NO
+univ1,25,2332,63,9645,64,30.3,RNN (motion + social) vs LSTM (motion + social),-52.849,-170.959,55.122,NO
+univ1,25,2332,63,9645,64,30.3,RNN (motion only) vs RNN (motion + social),116.31,-4.702,244.506,NO
+univ1,25,2332,63,9645,64,30.3,LSTM (motion only) vs LSTM (motion + social),-4.761,-203.996,193.791,NO
+univ1,35,1762,49,7414,8,7.3,RNN (motion only) vs LSTM (motion only),-24.618,-87.587,32.014,NO
+univ1,35,1762,49,7414,8,7.3,RNN (motion + social) vs LSTM (motion + social),33.388,-95.655,151.915,NO
+univ1,35,1762,49,7414,8,7.3,RNN (motion only) vs RNN (motion + social),113.983,-48.396,261.914,NO
+univ1,35,1762,49,7414,8,7.3,LSTM (motion only) vs LSTM (motion + social),171.989,40.213,293.259,YES
+univ1,35,1762,49,7414,16,13.1,RNN (motion only) vs LSTM (motion only),-65.665,-257.327,91.627,NO
+univ1,35,1762,49,7414,16,13.1,RNN (motion + social) vs LSTM (motion + social),79.742,-45.463,194.526,NO
+univ1,35,1762,49,7414,16,13.1,RNN (motion only) vs RNN (motion + social),114.718,-49.191,286.683,NO
+univ1,35,1762,49,7414,16,13.1,LSTM (motion only) vs LSTM (motion + social),260.126,29.418,533.526,YES
+univ1,35,1762,49,7414,32,21.6,RNN (motion only) vs LSTM (motion only),-213.34,-468.265,1.279,NO
+univ1,35,1762,49,7414,32,21.6,RNN (motion + social) vs LSTM (motion + social),-32.182,-177.787,93.669,NO
+univ1,35,1762,49,7414,32,21.6,RNN (motion only) vs RNN (motion + social),109.173,-61.74,301.83,NO
+univ1,35,1762,49,7414,32,21.6,LSTM (motion only) vs LSTM (motion + social),290.332,29.53,621.423,YES
+univ1,35,1762,49,7414,64,30.4,RNN (motion only) vs LSTM (motion only),-204.084,-620.275,163.305,NO
+univ1,35,1762,49,7414,64,30.4,RNN (motion + social) vs LSTM (motion + social),-97.174,-251.595,31.751,NO
+univ1,35,1762,49,7414,64,30.4,RNN (motion only) vs RNN (motion + social),201.318,-83.977,500.04,NO
+univ1,35,1762,49,7414,64,30.4,LSTM (motion only) vs LSTM (motion + social),308.228,-106.555,802.3,NO
+univ1,50,1169,31,5118,8,7.3,RNN (motion only) vs LSTM (motion only),-16.732,-179.973,118.632,NO
+univ1,50,1169,31,5118,8,7.3,RNN (motion + social) vs LSTM (motion + social),-107.765,-338.11,90.557,NO
+univ1,50,1169,31,5118,8,7.3,RNN (motion only) vs RNN (motion + social),81.385,-104.9,259.657,NO
+univ1,50,1169,31,5118,8,7.3,LSTM (motion only) vs LSTM (motion + social),-9.647,-261.71,239.909,NO
+univ1,50,1169,31,5118,16,13.2,RNN (motion only) vs LSTM (motion only),39.686,-228.623,287.836,NO
+univ1,50,1169,31,5118,16,13.2,RNN (motion + social) vs LSTM (motion + social),-91.592,-243.15,81.421,NO
+univ1,50,1169,31,5118,16,13.2,RNN (motion only) vs RNN (motion + social),58.488,-198.21,303.99,NO
+univ1,50,1169,31,5118,16,13.2,LSTM (motion only) vs LSTM (motion + social),-72.79,-387.122,282.148,NO
+univ1,50,1169,31,5118,32,21.3,RNN (motion only) vs LSTM (motion only),-354.281,-652.504,-132.042,YES
+univ1,50,1169,31,5118,32,21.3,RNN (motion + social) vs LSTM (motion + social),-144.97,-454.081,262.822,NO
+univ1,50,1169,31,5118,32,21.3,RNN (motion only) vs RNN (motion + social),41.973,-229.153,313.519,NO
+univ1,50,1169,31,5118,32,21.3,LSTM (motion only) vs LSTM (motion + social),251.284,-18.609,597.71,NO
+univ1,50,1169,31,5118,64,30.3,RNN (motion only) vs LSTM (motion only),-56.485,-403.387,236.665,NO
+univ1,50,1169,31,5118,64,30.3,RNN (motion + social) vs LSTM (motion + social),67.049,-248.723,400.505,NO
+univ1,50,1169,31,5118,64,30.3,RNN (motion only) vs RNN (motion + social),7.146,-352.429,349.088,NO
+univ1,50,1169,31,5118,64,30.3,LSTM (motion only) vs LSTM (motion + social),130.68,-347.372,573.846,NO
+univ3,5,2974,86,12378,8,7.2,RNN (motion only) vs LSTM (motion only),6.718,3.864,9.618,YES
+univ3,5,2974,86,12378,8,7.2,RNN (motion + social) vs LSTM (motion + social),-0.231,-4.207,3.529,NO
+univ3,5,2974,86,12378,8,7.2,RNN (motion only) vs RNN (motion + social),6.579,-0.003,13.922,NO
+univ3,5,2974,86,12378,8,7.2,LSTM (motion only) vs LSTM (motion + social),-0.37,-5.7,5.003,NO
+univ3,5,2974,86,12378,16,12.6,RNN (motion only) vs LSTM (motion only),4.434,0.687,8.251,YES
+univ3,5,2974,86,12378,16,12.6,RNN (motion + social) vs LSTM (motion + social),-0.021,-5.362,5.017,NO
+univ3,5,2974,86,12378,16,12.6,RNN (motion only) vs RNN (motion + social),5.059,-1.733,12.056,NO
+univ3,5,2974,86,12378,16,12.6,LSTM (motion only) vs LSTM (motion + social),0.604,-5.027,6.381,NO
+univ3,5,2974,86,12378,32,19.5,RNN (motion only) vs LSTM (motion only),5.933,2.67,9.391,YES
+univ3,5,2974,86,12378,32,19.5,RNN (motion + social) vs LSTM (motion + social),0.083,-5.623,5.449,NO
+univ3,5,2974,86,12378,32,19.5,RNN (motion only) vs RNN (motion + social),6.952,0.256,14.231,YES
+univ3,5,2974,86,12378,32,19.5,LSTM (motion only) vs LSTM (motion + social),1.102,-4.905,7.371,NO
+univ3,5,2974,86,12378,64,24.3,RNN (motion only) vs LSTM (motion only),6.661,2.784,10.671,YES
+univ3,5,2974,86,12378,64,24.3,RNN (motion + social) vs LSTM (motion + social),-0.539,-6.235,4.744,NO
+univ3,5,2974,86,12378,64,24.3,RNN (motion only) vs RNN (motion + social),8.355,2.001,15.455,YES
+univ3,5,2974,86,12378,64,24.3,LSTM (motion only) vs LSTM (motion + social),1.156,-4.719,7.325,NO
+univ3,15,2136,76,9058,8,7.0,RNN (motion only) vs LSTM (motion only),36.479,10.426,64.459,YES
+univ3,15,2136,76,9058,8,7.0,RNN (motion + social) vs LSTM (motion + social),11.6,-24.96,48.376,NO
+univ3,15,2136,76,9058,8,7.0,RNN (motion only) vs RNN (motion + social),14.795,-31.006,59.48,NO
+univ3,15,2136,76,9058,8,7.0,LSTM (motion only) vs LSTM (motion + social),-10.083,-46.856,27.958,NO
+univ3,15,2136,76,9058,16,12.2,RNN (motion only) vs LSTM (motion only),21.877,-20.387,68.565,NO
+univ3,15,2136,76,9058,16,12.2,RNN (motion + social) vs LSTM (motion + social),51.263,15.433,89.921,YES
+univ3,15,2136,76,9058,16,12.2,RNN (motion only) vs RNN (motion + social),1.821,-34.952,39.1,NO
+univ3,15,2136,76,9058,16,12.2,LSTM (motion only) vs LSTM (motion + social),31.207,-17.598,82.34,NO
+univ3,15,2136,76,9058,32,18.4,RNN (motion only) vs LSTM (motion only),22.251,-3.41,50.025,NO
+univ3,15,2136,76,9058,32,18.4,RNN (motion + social) vs LSTM (motion + social),52.839,17.445,87.056,YES
+univ3,15,2136,76,9058,32,18.4,RNN (motion only) vs RNN (motion + social),-8.167,-47.369,33.151,NO
+univ3,15,2136,76,9058,32,18.4,LSTM (motion only) vs LSTM (motion + social),22.421,-17.637,61.441,NO
+univ3,15,2136,76,9058,64,22.5,RNN (motion only) vs LSTM (motion only),-12.257,-45.659,18.615,NO
+univ3,15,2136,76,9058,64,22.5,RNN (motion + social) vs LSTM (motion + social),50.966,-4.423,100.168,NO
+univ3,15,2136,76,9058,64,22.5,RNN (motion only) vs RNN (motion + social),6.818,-35.948,56.002,NO
+univ3,15,2136,76,9058,64,22.5,LSTM (motion only) vs LSTM (motion + social),70.041,30.836,111.452,YES
+univ3,25,1459,56,6184,8,7.0,RNN (motion only) vs LSTM (motion only),36.335,-34.266,106.094,NO
+univ3,25,1459,56,6184,8,7.0,RNN (motion + social) vs LSTM (motion + social),39.553,-23.788,104.125,NO
+univ3,25,1459,56,6184,8,7.0,RNN (motion only) vs RNN (motion + social),20.219,-80.895,125.099,NO
+univ3,25,1459,56,6184,8,7.0,LSTM (motion only) vs LSTM (motion + social),23.437,-70.848,127.25,NO
+univ3,25,1459,56,6184,16,11.8,RNN (motion only) vs LSTM (motion only),-22.462,-113.342,56.994,NO
+univ3,25,1459,56,6184,16,11.8,RNN (motion + social) vs LSTM (motion + social),-33.84,-147.453,71.694,NO
+univ3,25,1459,56,6184,16,11.8,RNN (motion only) vs RNN (motion + social),49.987,-38.453,133.118,NO
+univ3,25,1459,56,6184,16,11.8,LSTM (motion only) vs LSTM (motion + social),38.61,-98.841,176.104,NO
+univ3,25,1459,56,6184,32,17.3,RNN (motion only) vs LSTM (motion only),-13.058,-137.739,126.095,NO
+univ3,25,1459,56,6184,32,17.3,RNN (motion + social) vs LSTM (motion + social),-35.226,-173.745,104.447,NO
+univ3,25,1459,56,6184,32,17.3,RNN (motion only) vs RNN (motion + social),168.469,43.2,305.565,YES
+univ3,25,1459,56,6184,32,17.3,LSTM (motion only) vs LSTM (motion + social),146.301,8.13,294.696,YES
+univ3,25,1459,56,6184,64,21.3,RNN (motion only) vs LSTM (motion only),-49.29,-158.942,59.881,NO
+univ3,25,1459,56,6184,64,21.3,RNN (motion + social) vs LSTM (motion + social),-102.031,-234.759,25.05,NO
+univ3,25,1459,56,6184,64,21.3,RNN (motion only) vs RNN (motion + social),198.306,68.074,327.896,YES
+univ3,25,1459,56,6184,64,21.3,LSTM (motion only) vs LSTM (motion + social),145.566,-25.357,317.157,NO
+univ3,35,948,43,4076,8,6.8,RNN (motion only) vs LSTM (motion only),103.608,0.678,207.268,YES
+univ3,35,948,43,4076,8,6.8,RNN (motion + social) vs LSTM (motion + social),112.046,-181.14,424.817,NO
+univ3,35,948,43,4076,8,6.8,RNN (motion only) vs RNN (motion + social),248.238,1.846,454.668,YES
+univ3,35,948,43,4076,8,6.8,LSTM (motion only) vs LSTM (motion + social),256.676,-9.608,520.964,NO
+univ3,35,948,43,4076,16,11.4,RNN (motion only) vs LSTM (motion only),-99.015,-290.628,89.552,NO
+univ3,35,948,43,4076,16,11.4,RNN (motion + social) vs LSTM (motion + social),33.352,-298.127,308.953,NO
+univ3,35,948,43,4076,16,11.4,RNN (motion only) vs RNN (motion + social),124.034,-55.329,326.858,NO
+univ3,35,948,43,4076,16,11.4,LSTM (motion only) vs LSTM (motion + social),256.402,-62.278,536.29,NO
+univ3,35,948,43,4076,32,16.5,RNN (motion only) vs LSTM (motion only),-121.674,-431.396,120.631,NO
+univ3,35,948,43,4076,32,16.5,RNN (motion + social) vs LSTM (motion + social),-16.375,-238.697,179.99,NO
+univ3,35,948,43,4076,32,16.5,RNN (motion only) vs RNN (motion + social),130.555,-72.551,307.544,NO
+univ3,35,948,43,4076,32,16.5,LSTM (motion only) vs LSTM (motion + social),235.854,-96.332,559.3,NO
+univ3,35,948,43,4076,64,21.0,RNN (motion only) vs LSTM (motion only),-118.412,-423.32,159.983,NO
+univ3,35,948,43,4076,64,21.0,RNN (motion + social) vs LSTM (motion + social),12.162,-290.845,290.625,NO
+univ3,35,948,43,4076,64,21.0,RNN (motion only) vs RNN (motion + social),87.118,-210.174,375.405,NO
+univ3,35,948,43,4076,64,21.0,LSTM (motion only) vs LSTM (motion + social),217.692,-174.044,540.652,NO
+univ3,50,453,22,2239,8,6.7,RNN (motion only) vs LSTM (motion only),-96.402,-286.43,181.334,NO
+univ3,50,453,22,2239,8,6.7,RNN (motion + social) vs LSTM (motion + social),47.04,-706.988,468.253,NO
+univ3,50,453,22,2239,8,6.7,RNN (motion only) vs RNN (motion + social),-396.122,-1295.092,270.446,NO
+univ3,50,453,22,2239,8,6.7,LSTM (motion only) vs LSTM (motion + social),-252.68,-1167.222,317.015,NO
+univ3,50,453,22,2239,16,11.2,RNN (motion only) vs LSTM (motion only),221.897,101.629,414.725,YES
+univ3,50,453,22,2239,16,11.2,RNN (motion + social) vs LSTM (motion + social),-350.895,-1543.919,325.358,NO
+univ3,50,453,22,2239,16,11.2,RNN (motion only) vs RNN (motion + social),25.924,-453.231,644.732,NO
+univ3,50,453,22,2239,16,11.2,LSTM (motion only) vs LSTM (motion + social),-546.868,-1844.92,135.719,NO
+univ3,50,453,22,2239,32,17.0,RNN (motion only) vs LSTM (motion only),204.784,-14.008,392.269,NO
+univ3,50,453,22,2239,32,17.0,RNN (motion + social) vs LSTM (motion + social),-490.266,-1675.124,235.91,NO
+univ3,50,453,22,2239,32,17.0,RNN (motion only) vs RNN (motion + social),-177.131,-707.766,391.44,NO
+univ3,50,453,22,2239,32,17.0,LSTM (motion only) vs LSTM (motion + social),-872.181,-2128.352,-210.25,YES
+univ3,50,453,22,2239,64,23.7,RNN (motion only) vs LSTM (motion only),361.035,104.321,539.967,YES
+univ3,50,453,22,2239,64,23.7,RNN (motion + social) vs LSTM (motion + social),-472.542,-1702.287,321.984,NO
+univ3,50,453,22,2239,64,23.7,RNN (motion only) vs RNN (motion + social),-70.638,-581.984,524.883,NO
+univ3,50,453,22,2239,64,23.7,LSTM (motion only) vs LSTM (motion + social),-904.215,-2095.395,-251.491,YES
+zara1,5,861,30,3404,8,7.0,RNN (motion only) vs LSTM (motion only),-0.643,-3.639,2.154,NO
+zara1,5,861,30,3404,8,7.0,RNN (motion + social) vs LSTM (motion + social),0.24,-3.154,3.723,NO
+zara1,5,861,30,3404,8,7.0,RNN (motion only) vs RNN (motion + social),3.048,-0.727,7.001,NO
+zara1,5,861,30,3404,8,7.0,LSTM (motion only) vs LSTM (motion + social),3.931,-0.793,9.033,NO
+zara1,5,861,30,3404,16,11.8,RNN (motion only) vs LSTM (motion only),0.557,-3.893,4.638,NO
+zara1,5,861,30,3404,16,11.8,RNN (motion + social) vs LSTM (motion + social),2.834,-1.704,7.354,NO
+zara1,5,861,30,3404,16,11.8,RNN (motion only) vs RNN (motion + social),2.638,-0.478,5.794,NO
+zara1,5,861,30,3404,16,11.8,LSTM (motion only) vs LSTM (motion + social),4.915,-0.598,10.987,NO
+zara1,5,861,30,3404,32,15.7,RNN (motion only) vs LSTM (motion only),-2.964,-7.929,1.896,NO
+zara1,5,861,30,3404,32,15.7,RNN (motion + social) vs LSTM (motion + social),2.772,-1.502,7.12,NO
+zara1,5,861,30,3404,32,15.7,RNN (motion only) vs RNN (motion + social),2.362,-0.782,5.58,NO
+zara1,5,861,30,3404,32,15.7,LSTM (motion only) vs LSTM (motion + social),8.098,1.892,14.835,YES
+zara1,5,861,30,3404,64,16.5,RNN (motion only) vs LSTM (motion only),-1.623,-5.255,1.937,NO
+zara1,5,861,30,3404,64,16.5,RNN (motion + social) vs LSTM (motion + social),2.738,-1.615,7.072,NO
+zara1,5,861,30,3404,64,16.5,RNN (motion only) vs RNN (motion + social),2.592,-0.535,5.832,NO
+zara1,5,861,30,3404,64,16.5,LSTM (motion only) vs LSTM (motion + social),6.952,1.232,13.167,YES
+zara1,15,561,30,2230,8,6.5,RNN (motion only) vs LSTM (motion only),4.833,-23.917,29.632,NO
+zara1,15,561,30,2230,8,6.5,RNN (motion + social) vs LSTM (motion + social),102.552,30.451,172.657,YES
+zara1,15,561,30,2230,8,6.5,RNN (motion only) vs RNN (motion + social),41.05,-13.996,98.653,NO
+zara1,15,561,30,2230,8,6.5,LSTM (motion only) vs LSTM (motion + social),138.769,76.268,207.285,YES
+zara1,15,561,30,2230,16,9.9,RNN (motion only) vs LSTM (motion only),2.007,-34.182,34.374,NO
+zara1,15,561,30,2230,16,9.9,RNN (motion + social) vs LSTM (motion + social),97.005,24.704,169.705,YES
+zara1,15,561,30,2230,16,9.9,RNN (motion only) vs RNN (motion + social),39.744,-20.121,103.438,NO
+zara1,15,561,30,2230,16,9.9,LSTM (motion only) vs LSTM (motion + social),134.743,79.235,194.887,YES
+zara1,15,561,30,2230,32,12.1,RNN (motion only) vs LSTM (motion only),4.914,-41.853,46.031,NO
+zara1,15,561,30,2230,32,12.1,RNN (motion + social) vs LSTM (motion + social),99.581,27.662,172.397,YES
+zara1,15,561,30,2230,32,12.1,RNN (motion only) vs RNN (motion + social),47.527,-8.238,102.75,NO
+zara1,15,561,30,2230,32,12.1,LSTM (motion only) vs LSTM (motion + social),142.195,83.906,203.568,YES
+zara1,15,561,30,2230,64,12.3,RNN (motion only) vs LSTM (motion only),6.161,-48.647,50.83,NO
+zara1,15,561,30,2230,64,12.3,RNN (motion + social) vs LSTM (motion + social),99.664,27.395,172.899,YES
+zara1,15,561,30,2230,64,12.3,RNN (motion only) vs RNN (motion + social),50.221,-4.3,103.263,NO
+zara1,15,561,30,2230,64,12.3,LSTM (motion only) vs LSTM (motion + social),143.724,84.28,207.526,YES
+zara1,25,268,23,1137,8,5.8,RNN (motion only) vs LSTM (motion only),36.098,-66.042,133.125,NO
+zara1,25,268,23,1137,8,5.8,RNN (motion + social) vs LSTM (motion + social),525.08,173.203,888.515,YES
+zara1,25,268,23,1137,8,5.8,RNN (motion only) vs RNN (motion + social),178.443,-16.227,371.897,NO
+zara1,25,268,23,1137,8,5.8,LSTM (motion only) vs LSTM (motion + social),667.425,140.595,1250.854,YES
+zara1,25,268,23,1137,16,8.4,RNN (motion only) vs LSTM (motion only),30.754,-118.937,141.045,NO
+zara1,25,268,23,1137,16,8.4,RNN (motion + social) vs LSTM (motion + social),525.741,163.872,916.738,YES
+zara1,25,268,23,1137,16,8.4,RNN (motion only) vs RNN (motion + social),234.836,40.55,388.701,YES
+zara1,25,268,23,1137,16,8.4,LSTM (motion only) vs LSTM (motion + social),729.822,182.746,1349.632,YES
+zara1,25,268,23,1137,32,9.8,RNN (motion only) vs LSTM (motion only),-55.742,-221.64,111.187,NO
+zara1,25,268,23,1137,32,9.8,RNN (motion + social) vs LSTM (motion + social),525.565,176.849,888.64,YES
+zara1,25,268,23,1137,32,9.8,RNN (motion only) vs RNN (motion + social),224.68,5.564,437.897,YES
+zara1,25,268,23,1137,32,9.8,LSTM (motion only) vs LSTM (motion + social),805.987,209.523,1486.571,YES
+zara1,25,268,23,1137,64,9.9,RNN (motion only) vs LSTM (motion only),296.342,109.228,445.582,YES
+zara1,25,268,23,1137,64,9.9,RNN (motion + social) vs LSTM (motion + social),518.175,168.725,880.731,YES
+zara1,25,268,23,1137,64,9.9,RNN (motion only) vs RNN (motion + social),401.024,111.594,660.403,YES
+zara1,25,268,23,1137,64,9.9,LSTM (motion only) vs LSTM (motion + social),622.856,117.329,1192.34,YES
+zara1,35,97,7,467,8,6.0,RNN (motion only) vs LSTM (motion only),-103.95,-532.162,343.435,NO
+zara1,35,97,7,467,8,6.0,RNN (motion + social) vs LSTM (motion + social),367.757,34.368,759.727,YES
+zara1,35,97,7,467,8,6.0,RNN (motion only) vs RNN (motion + social),115.253,-550.821,599.011,NO
+zara1,35,97,7,467,8,6.0,LSTM (motion only) vs LSTM (motion + social),586.96,-763.54,1863.219,NO
+zara1,35,97,7,467,16,8.4,RNN (motion only) vs LSTM (motion only),29.888,-531.135,467.652,NO
+zara1,35,97,7,467,16,8.4,RNN (motion + social) vs LSTM (motion + social),351.361,26.272,738.106,YES
+zara1,35,97,7,467,16,8.4,RNN (motion only) vs RNN (motion + social),139.263,-523.035,611.169,NO
+zara1,35,97,7,467,16,8.4,LSTM (motion only) vs LSTM (motion + social),460.735,-849.895,1826.05,NO
+zara1,35,97,7,467,32,9.0,RNN (motion only) vs LSTM (motion only),32.335,-498.026,497.359,NO
+zara1,35,97,7,467,32,9.0,RNN (motion + social) vs LSTM (motion + social),346.815,25.513,727.965,YES
+zara1,35,97,7,467,32,9.0,RNN (motion only) vs RNN (motion + social),142.981,-518.636,620.393,NO
+zara1,35,97,7,467,32,9.0,LSTM (motion only) vs LSTM (motion + social),457.461,-875.757,1783.812,NO
+zara1,35,97,7,467,64,9.0,RNN (motion only) vs LSTM (motion only),37.119,-487.877,495.846,NO
+zara1,35,97,7,467,64,9.0,RNN (motion + social) vs LSTM (motion + social),357.839,38.731,738.857,YES
+zara1,35,97,7,467,64,9.0,RNN (motion only) vs RNN (motion + social),139.306,-525.817,623.949,NO
+zara1,35,97,7,467,64,9.0,LSTM (motion only) vs LSTM (motion + social),460.026,-873.341,1790.243,NO
+zara2,5,2231,41,6267,8,7.5,RNN (motion only) vs LSTM (motion only),-5.851,-8.718,-0.97,YES
+zara2,5,2231,41,6267,8,7.5,RNN (motion + social) vs LSTM (motion + social),-16.073,-22.46,0.334,NO
+zara2,5,2231,41,6267,8,7.5,RNN (motion only) vs RNN (motion + social),30.707,0.441,43.56,YES
+zara2,5,2231,41,6267,8,7.5,LSTM (motion only) vs LSTM (motion + social),20.485,1.835,28.71,YES
+zara2,5,2231,41,6267,16,13.8,RNN (motion only) vs LSTM (motion only),-4.359,-7.427,0.074,NO
+zara2,5,2231,41,6267,16,13.8,RNN (motion + social) vs LSTM (motion + social),-13.443,-18.926,1.127,NO
+zara2,5,2231,41,6267,16,13.8,RNN (motion only) vs RNN (motion + social),26.69,-0.509,38.097,NO
+zara2,5,2231,41,6267,16,13.8,LSTM (motion only) vs LSTM (motion + social),17.606,0.898,24.973,YES
+zara2,5,2231,41,6267,32,23.8,RNN (motion only) vs LSTM (motion only),-6.391,-11.819,-2.699,YES
+zara2,5,2231,41,6267,32,23.8,RNN (motion + social) vs LSTM (motion + social),-18.952,-26.841,-0.8,YES
+zara2,5,2231,41,6267,32,23.8,RNN (motion only) vs RNN (motion + social),31.669,-1.427,46.383,NO
+zara2,5,2231,41,6267,32,23.8,LSTM (motion only) vs LSTM (motion + social),19.108,2.878,26.189,YES
+zara2,5,2231,41,6267,64,40.3,RNN (motion only) vs LSTM (motion only),-8.132,-11.678,0.751,NO
+zara2,5,2231,41,6267,64,40.3,RNN (motion + social) vs LSTM (motion + social),-19.787,-27.02,-1.571,YES
+zara2,5,2231,41,6267,64,40.3,RNN (motion only) vs RNN (motion + social),31.704,3.143,44.083,YES
+zara2,5,2231,41,6267,64,40.3,LSTM (motion only) vs LSTM (motion + social),20.05,0.294,28.467,YES
+zara2,15,1826,38,4662,8,7.4,RNN (motion only) vs LSTM (motion only),-5.637,-19.111,18.162,NO
+zara2,15,1826,38,4662,8,7.4,RNN (motion + social) vs LSTM (motion + social),-58.291,-106.294,44.138,NO
+zara2,15,1826,38,4662,8,7.4,RNN (motion only) vs RNN (motion + social),140.546,28.768,177.967,YES
+zara2,15,1826,38,4662,8,7.4,LSTM (motion only) vs LSTM (motion + social),87.892,42.245,128.242,YES
+zara2,15,1826,38,4662,16,13.7,RNN (motion only) vs LSTM (motion only),-2.931,-49.009,12.008,NO
+zara2,15,1826,38,4662,16,13.7,RNN (motion + social) vs LSTM (motion + social),-44.155,-93.6,66.275,NO
+zara2,15,1826,38,4662,16,13.7,RNN (motion only) vs RNN (motion + social),143.392,-11.401,189.077,NO
+zara2,15,1826,38,4662,16,13.7,LSTM (motion only) vs LSTM (motion + social),102.168,57.94,139.411,YES
+zara2,15,1826,38,4662,32,24.5,RNN (motion only) vs LSTM (motion only),33.94,-15.692,51.883,NO
+zara2,15,1826,38,4662,32,24.5,RNN (motion + social) vs LSTM (motion + social),-29.452,-83.21,73.924,NO
+zara2,15,1826,38,4662,32,24.5,RNN (motion only) vs RNN (motion + social),129.399,9.236,171.128,YES
+zara2,15,1826,38,4662,32,24.5,LSTM (motion only) vs LSTM (motion + social),66.007,29.179,129.716,YES
+zara2,15,1826,38,4662,64,43.8,RNN (motion only) vs LSTM (motion only),-3.0,-37.417,15.362,NO
+zara2,15,1826,38,4662,64,43.8,RNN (motion + social) vs LSTM (motion + social),62.81,-49.382,104.876,NO
+zara2,15,1826,38,4662,64,43.8,RNN (motion only) vs RNN (motion + social),100.655,18.732,142.929,YES
+zara2,15,1826,38,4662,64,43.8,LSTM (motion only) vs LSTM (motion + social),166.465,13.851,212.203,YES
+zara2,25,1470,32,3161,8,7.5,RNN (motion only) vs LSTM (motion only),33.222,-10.379,88.055,NO
+zara2,25,1470,32,3161,8,7.5,RNN (motion + social) vs LSTM (motion + social),62.092,41.206,164.143,YES
+zara2,25,1470,32,3161,8,7.5,RNN (motion only) vs RNN (motion + social),214.123,137.595,327.55,YES
+zara2,25,1470,32,3161,8,7.5,LSTM (motion only) vs LSTM (motion + social),242.993,204.665,393.217,YES
+zara2,25,1470,32,3161,16,14.3,RNN (motion only) vs LSTM (motion only),-3.013,-53.822,159.03,NO
+zara2,25,1470,32,3161,16,14.3,RNN (motion + social) vs LSTM (motion + social),453.126,216.769,683.816,YES
+zara2,25,1470,32,3161,16,14.3,RNN (motion only) vs RNN (motion + social),248.459,12.278,404.976,YES
+zara2,25,1470,32,3161,16,14.3,LSTM (motion only) vs LSTM (motion + social),704.598,266.343,1064.771,YES
+zara2,25,1470,32,3161,32,26.9,RNN (motion only) vs LSTM (motion only),76.273,-145.706,118.146,NO
+zara2,25,1470,32,3161,32,26.9,RNN (motion + social) vs LSTM (motion + social),524.056,-0.025,903.499,NO
+zara2,25,1470,32,3161,32,26.9,RNN (motion only) vs RNN (motion + social),499.351,189.963,654.334,YES
+zara2,25,1470,32,3161,32,26.9,LSTM (motion only) vs LSTM (motion + social),947.134,292.362,1468.907,YES
+zara2,25,1470,32,3161,64,50.1,RNN (motion only) vs LSTM (motion only),148.86,-83.859,250.367,NO
+zara2,25,1470,32,3161,64,50.1,RNN (motion + social) vs LSTM (motion + social),470.722,29.209,934.077,YES
+zara2,25,1470,32,3161,64,50.1,RNN (motion only) vs RNN (motion + social),619.629,12.811,762.202,YES
+zara2,25,1470,32,3161,64,50.1,LSTM (motion only) vs LSTM (motion + social),941.491,189.49,1498.146,YES
+zara2,35,1261,11,2115,8,7.8,RNN (motion only) vs LSTM (motion only),-49.724,-351.61,42.901,NO
+zara2,35,1261,11,2115,8,7.8,RNN (motion + social) vs LSTM (motion + social),634.632,15.339,751.434,YES
+zara2,35,1261,11,2115,8,7.8,RNN (motion only) vs RNN (motion + social),144.913,-114.537,239.178,NO
+zara2,35,1261,11,2115,8,7.8,LSTM (motion only) vs LSTM (motion + social),829.27,260.679,1028.081,YES
+zara2,35,1261,11,2115,16,15.2,RNN (motion only) vs LSTM (motion only),-20.777,-66.328,468.675,NO
+zara2,35,1261,11,2115,16,15.2,RNN (motion + social) vs LSTM (motion + social),701.19,-87.555,796.946,NO
+zara2,35,1261,11,2115,16,15.2,RNN (motion only) vs RNN (motion + social),231.356,119.786,657.579,YES
+zara2,35,1261,11,2115,16,15.2,LSTM (motion only) vs LSTM (motion + social),953.323,16.435,1129.304,YES
+zara2,35,1261,11,2115,32,29.4,RNN (motion only) vs LSTM (motion only),45.933,-40.241,64.712,NO
+zara2,35,1261,11,2115,32,29.4,RNN (motion + social) vs LSTM (motion + social),1207.74,-383.37,1405.061,NO
+zara2,35,1261,11,2115,32,29.4,RNN (motion only) vs RNN (motion + social),250.675,109.979,308.226,YES
+zara2,35,1261,11,2115,32,29.4,LSTM (motion only) vs LSTM (motion + social),1412.482,-228.447,1642.838,NO
+zara2,35,1261,11,2115,64,55.4,RNN (motion only) vs LSTM (motion only),-31.859,-87.396,58.312,NO
+zara2,35,1261,11,2115,64,55.4,RNN (motion + social) vs LSTM (motion + social),1106.304,-193.265,1263.346,NO
+zara2,35,1261,11,2115,64,55.4,RNN (motion only) vs RNN (motion + social),185.87,86.365,279.774,YES
+zara2,35,1261,11,2115,64,55.4,LSTM (motion only) vs LSTM (motion + social),1324.034,-64.204,1549.769,NO

@@ -23,6 +23,8 @@ Usage
   python run_dataset.py raw/eth/test/biwi_eth.txt eth                (H = 5)
   python run_dataset.py raw/eth/test/biwi_eth.txt eth --horizon 1    (next-step prediction)
   python run_dataset.py raw/eth/test/biwi_eth.txt eth --no-lstm      (skip the networks; no PyTorch needed)
+  python run_dataset.py --window-experiment     (history window x horizon experiment, all datasets;
+                                                 results and figures in results_window_horizon/)
 
 Outputs, in results_h<H>/<name>/
   clean_data.csv, clustered_data.csv, features.csv, ksweep.csv,
@@ -34,7 +36,7 @@ results_h<H>/all_datasets_comparisons.csv.
 import argparse
 import glob
 import os
-import pickle
+import time
 
 import numpy as np
 import pandas as pd
@@ -326,16 +328,326 @@ def err_of(pred_res, truth):
     return np.hypot(*(pred_res - truth).T)
 
 
+# ---- optional experiment: history window x horizon (--window-experiment) ----
+# Does a longer history separate RNN from LSTM? Runs only with --window-experiment; the
+# normal pipeline above is not changed by it.
+#   windows W in {8, 16, 32, 64} rows (8 = the main pipeline's window) x horizons H in
+#   {5, 15, 25, 35, 50} steps, on all six datasets, for constant velocity, RAG and the four networks.
+# Design, identical for every method and cell:
+#   * one person-level split per dataset, made once on ALL pedestrians (test 20%, seed 42;
+#     validation 15% of the rest, seed 0), so the same people are used in every cell;
+#   * for a given H, every method and window is scored on the same rows: every row with a
+#     velocity now and a position H rows later. A window reaches back up to W rows; missing
+#     earlier frames are zeros with valid flag 0 (make_sequences), so W changes only how much
+#     history a network may see (mean_history_rows records how much it actually saw);
+#   * RAG has no window: K is chosen per H on the validation people; its result is the same for
+#     every W. Networks use the same architecture and training as run_lstm;
+#   * paired comparisons with 95% person-level intervals: RNN vs LSTM (per input set) and
+#     motion only vs motion + social (per cell type);
+#   * cells with fewer than 5 test pedestrians are skipped; finished cells are kept, so a
+#     stopped run resumes where it left off.
+EXP_DATASETS = {"eth": "raw/eth/test/biwi_eth.txt", "hotel": "raw/hotel/test/biwi_hotel.txt",
+                "univ1": "raw/univ/test/students001.txt", "univ3": "raw/univ/test/students003.txt",
+                "zara1": "raw/zara1/test/crowds_zara01.txt", "zara2": "raw/zara2/test/crowds_zara02.txt"}
+EXP_WINDOWS = [8, 16, 32, 64]
+EXP_HORIZONS = [5, 15, 25, 35, 50]
+EXP_OUT = "results_window_horizon"
+EXP_MIN_TEST_PEOPLE = 5
+EXP_NETS = [("RNN (motion only)", "RNN", MOTION), ("RNN (motion + social)", "RNN", MOTION + SOCIAL),
+            ("LSTM (motion only)", "LSTM", MOTION), ("LSTM (motion + social)", "LSTM", MOTION + SOCIAL)]
+EXP_PAIRS = [("RNN (motion only)", "LSTM (motion only)"), ("RNN (motion + social)", "LSTM (motion + social)"),
+             ("RNN (motion only)", "RNN (motion + social)"), ("LSTM (motion only)", "LSTM (motion + social)")]
+
+
+def exp_prepare(path):
+    """Steps 1-3 exactly as in main(), without writing files."""
+    df = load(path)
+    df = add_clusters(df).sort_values(["ped", "frame"]).reset_index(drop=True)
+    df = add_velocity(df)
+    df = add_group_size(df)
+    df = add_forces(df)
+    df["cos_dir"] = np.cos(df["direction"])
+    df["sin_dir"] = np.sin(df["direction"])
+    df["gidx"] = np.arange(len(df))
+    df["start"] = np.arange(len(df)) - df.groupby("ped").cumcount().values
+    return df
+
+
+def exp_split_people(df):
+    """One split for the whole experiment: fit / validation / test pedestrians."""
+    a, b = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42).split(df, groups=df["ped"]))
+    tr = df.iloc[a]
+    f, v = next(GroupShuffleSplit(n_splits=1, test_size=0.15, random_state=0).split(tr, groups=tr["ped"]))
+    return set(tr.iloc[f]["ped"]), set(tr.iloc[v]["ped"]), set(df.iloc[b]["ped"])
+
+
+def exp_choose_k(fit, val):
+    """Same K sweep as choose_k, but on the fixed fit / validation people."""
+    scaler = StandardScaler().fit(fit[SOCIAL].values)
+    k_max = len(fit)
+    index = NearestNeighbors(n_neighbors=k_max).fit(scaler.transform(fit[SOCIAL].values))
+    res, true = fit[RES].values, val[RES].values
+    Xv = scaler.transform(val[SOCIAL].values)
+    total = np.zeros(k_max)
+    for s in range(0, len(Xv), K_CHUNK):
+        sl = slice(s, s + K_CHUNK)
+        dist, idx = index.kneighbors(Xv[sl])
+        inv = 1.0 / (dist + 1e-6)
+        W = np.cumsum(inv, axis=1)
+        px = np.cumsum(inv * res[idx, 0], axis=1) / W
+        py = np.cumsum(inv * res[idx, 1], axis=1) / W
+        total += np.hypot(px - true[sl, 0][:, None], py - true[sl, 1][:, None]).sum(axis=0)
+    return int(np.argmin(total / len(Xv))) + 1
+
+
+def exp_run_net(df, fit, val, test, cell, cols, window, train_people):
+    """As run_lstm, with a given window length and the fixed fit / validation people."""
+    global OBS_LEN
+    valid = df["vx"].notna().values
+    in_train = df["ped"].isin(train_people).values & valid
+    mu = df.loc[in_train, cols].mean().values
+    sd = df.loc[in_train, cols].std().values + 1e-8
+    V = np.nan_to_num((df[cols].values - mu) / sd).astype(np.float32)
+    OBS_LEN = window                                   # make_sequences reads the window length here
+    X_fit, X_val, X_te = (make_sequences(r, V, valid) for r in (fit, val, test))
+    preds = []
+    for seed in range(SEEDS):
+        model, ys = train_lstm(X_fit, fit[RES].values, X_val, val[RES].values, seed, cell)
+        preds.append(predict(model, X_te) * ys)
+    return np.mean(preds, axis=0)
+
+
+def exp_files(out):
+    return [os.path.join(out, f) for f in ("results_comparison.csv", "comparisons.csv", "data_availability.csv")]
+
+
+def exp_load(out):
+    """Results already in the output folder, so a stopped run resumes."""
+    lists = []
+    for p in exp_files(out):
+        try:
+            lists.append(pd.read_csv(p).to_dict("records") if os.path.exists(p) else [])
+        except pd.errors.EmptyDataError:
+            lists.append([])
+    return lists
+
+
+def exp_save(out, *lists):
+    os.makedirs(out, exist_ok=True)
+    for p, rows in zip(exp_files(out), lists):
+        pd.DataFrame(rows).to_csv(p, index=False)
+
+
+def exp_dataset(name, windows, horizons, out, results, comps, avail):
+    df = exp_prepare(EXP_DATASETS[name])
+    fit_p, val_p, test_p = exp_split_people(df)
+    print(f"\n=== {name}: {df.ped.nunique()} people (fit {len(fit_p)}, validation {len(val_p)}, test {len(test_p)})")
+    for h in horizons:
+        u = build_table(df, h)
+        fit, val, test = (u[u["ped"].isin(p)].reset_index(drop=True) for p in (fit_p, val_p, test_p))
+        tr = pd.concat([fit, val], ignore_index=True)
+        avail[:] = [a for a in avail if not (a["dataset"] == name and a["horizon"] == h)]
+        avail.append({"dataset": name, "horizon": h, "fit_rows": len(fit), "val_rows": len(val),
+                      "test_rows": len(test), "fit_people": fit.ped.nunique(),
+                      "val_people": val.ped.nunique(), "test_people": test.ped.nunique()})
+        if min(len(fit), len(val), len(test)) == 0 or test.ped.nunique() < EXP_MIN_TEST_PEOPLE:
+            print(f"  {name} H={h}: skipped ({test.ped.nunique()} test people)")
+            exp_save(out, results, comps, avail)
+            continue
+        truth, peds = test[RES].values, test["ped"].values
+        base = {"dataset": name, "horizon": h, "test_rows": len(test),
+                "test_people": test.ped.nunique(), "train_rows": len(tr)}
+        k = None
+        for w in windows:
+            if any(x["dataset"] == name and x["window"] == w and x["horizon"] == h for x in results):
+                print(f"  {name} W={w:>2} H={h:>2}  already done, kept")
+                continue
+            t0 = time.time()
+            if k is None:
+                k = exp_choose_k(fit, val)
+                rag = rag_by_k(tr, test, [k])[k]
+            preds = {"Constant velocity": np.zeros_like(truth), "RAG": rag}
+            for net, cell, cols in EXP_NETS:
+                preds[net] = exp_run_net(df, fit, val, test, cell, cols, w, fit_p | val_p)
+            errs = {m: err_of(p, truth) for m, p in preds.items()}
+            hist = round(float(np.minimum(test["gidx"] - test["start"], w).mean()), 1)
+            for m, e in errs.items():
+                results.append({**base, "window": w, "mean_history_rows": hist, "method": m,
+                                "K": k if m == "RAG" else "",
+                                "mean_error_m": round(float(e.mean()), 4),
+                                "rmse_m": round(float(np.sqrt((e ** 2).mean())), 4),
+                                "median_error_m": round(float(np.median(e)), 4)})
+            for a, b in EXP_PAIRS:
+                comps.append({**base, "window": w, "mean_history_rows": hist,
+                              **compare(a, errs[a], b, errs[b], peds, np.random.default_rng(0))})
+            e = {m: v.mean() for m, v in errs.items()}
+            print(f"  {name} W={w:>2} H={h:>2}  test {len(test):>5} rows / {test.ped.nunique():>3} people  "
+                  f"CV {e['Constant velocity']:.3f}  RAG {e['RAG']:.3f} (K={k})  "
+                  f"RNN m {e['RNN (motion only)']:.3f}  RNN m+s {e['RNN (motion + social)']:.3f}  "
+                  f"LSTM m {e['LSTM (motion only)']:.3f}  LSTM m+s {e['LSTM (motion + social)']:.3f}  "
+                  f"({time.time() - t0:.0f} s)")
+            exp_save(out, results, comps, avail)            # after every cell, so a stop loses nothing
+
+
+def exp_summary(out):
+    r = pd.read_csv(exp_files(out)[0])
+    pd.set_option("display.width", 160)
+    print("\nMean error at step H (m); rows = dataset / window, columns = horizon")
+    for m in ["Constant velocity", "RAG"] + [n for n, _, _ in EXP_NETS]:
+        t = r[r.method == m].pivot_table(index=["dataset", "window"], columns="horizon", values="mean_error_m")
+        print(f"\n{m}\n{t.round(3).to_string()}")
+    c = pd.read_csv(exp_files(out)[1])
+    print("\nReal differences (95% interval excludes 0), count of cells per comparison:")
+    print(c.groupby("comparison")["real"].apply(lambda x: f"{(x == 'YES').sum()} of {len(x)}").to_string())
+
+
+# figures for the experiment (300 dpi PNGs in <out>/figures)
+EXP_STYLE = {
+    "Constant velocity":      dict(color="#9AA5B1", marker=None, ls=":",  label="Constant velocity (reference)"),
+    "RAG":                    dict(color="#E69F00", marker="s",  ls="-",  label="RAG"),
+    "RNN (motion only)":      dict(color="#0072B2", marker="o",  ls="-",  label="RNN (motion only)"),
+    "RNN (motion + social)":  dict(color="#56B4E9", marker="o",  ls="--", label="RNN (motion + social)"),
+    "LSTM (motion only)":     dict(color="#882255", marker="^",  ls="-",  label="LSTM (motion only)"),
+    "LSTM (motion + social)": dict(color="#CC79A7", marker="^",  ls="--", label="LSTM (motion + social)"),
+}
+EXP_STAR = {"RNN (motion only) vs LSTM (motion only)": "#1F2933",
+            "RNN (motion + social) vs LSTM (motion + social)": "#9AA5B1"}
+EXP_NAMES = {"eth": "ETH", "hotel": "Hotel", "univ1": "Univ1", "univ3": "Univ3", "zara1": "Zara1", "zara2": "Zara2"}
+STEP_S = 0.4                                            # one step = 0.4 s
+
+
+def exp_figures(out, quick=False):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 11, "axes.titlesize": 12.5, "axes.titleweight": "bold",
+                         "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#52606D",
+                         "axes.grid": True, "grid.color": "#E4E7EB", "xtick.color": "#52606D",
+                         "ytick.color": "#52606D", "legend.frameon": False, "savefig.dpi": 300})
+    r = pd.read_csv(exp_files(out)[0])
+    c = pd.read_csv(exp_files(out)[1]) if os.path.exists(exp_files(out)[1]) else None
+    fdir = os.path.join(out, "figures")
+    os.makedirs(fdir, exist_ok=True)
+
+    def finish(fig, path):
+        if quick:
+            fig.text(0.5, 0.5, "CODE CHECK ONLY - NOT RESULTS", ha="center", va="center", fontsize=34,
+                     color="#C0392B", alpha=0.25, rotation=20, weight="bold")
+        fig.savefig(path, bbox_inches="tight")
+        plt.close(fig)
+        print("saved", path)
+
+    for ds in r.dataset.unique():
+        d = r[r.dataset == ds]
+        name = EXP_NAMES.get(ds, ds)
+        # figure 1: error vs horizon, one panel per window; stars = RNN and LSTM really differ
+        windows = sorted(d.window.unique())
+        fig, axes = plt.subplots(1, len(windows), figsize=(4.3 * len(windows), 4.6), sharey=True, squeeze=False)
+        for ax, w in zip(axes[0], windows):
+            dw = d[d.window == w]
+            for m, st in EXP_STYLE.items():
+                s = dw[dw.method == m].sort_values("horizon")
+                if len(s):
+                    ax.plot(s.horizon, s.mean_error_m, color=st["color"], marker=st["marker"], ls=st["ls"],
+                            lw=1.4 if m == "Constant velocity" else 2, ms=6, label=st["label"])
+            if c is not None:
+                for k, (comp, col) in enumerate(EXP_STAR.items()):
+                    pair = comp.split(" vs ")
+                    for _, row in c[(c.dataset == ds) & (c.window == w) & (c.comparison == comp)
+                                    & (c.real == "YES")].iterrows():
+                        y = dw[(dw.horizon == row.horizon) & dw.method.isin(pair)].mean_error_m.max()
+                        ax.annotate("*", (row.horizon, y), textcoords="offset points", xytext=(-4 + 8 * k, 6),
+                                    ha="center", fontsize=15, color=col, weight="bold")
+            ax.set_title(f"History window: {w} rows ({w * STEP_S:.1f} s)")
+            ax.set_xlabel(f"Prediction horizon H (steps; 1 step = {STEP_S} s)")
+            ax.set_xticks(sorted(d.horizon.unique()))
+        axes[0][0].set_ylabel("Mean error at step H (m)")
+        h_, lab = axes[0][0].get_legend_handles_labels()
+        fig.legend(h_, lab, loc="upper center", ncol=6, bbox_to_anchor=(0.5, 1.03), fontsize=10)
+        fig.suptitle(f"{name}: error vs horizon for each history window", y=1.1, fontsize=13,
+                     weight="bold", color="#102A43")
+        fig.text(0.5, -0.05, "RNN and LSTM really differ at that horizon (95% interval over test pedestrians "
+                 "excludes 0): black * = motion only, gray * = motion + social. Missing points: fewer than "
+                 f"{EXP_MIN_TEST_PEOPLE} test pedestrians.", ha="center", fontsize=9.5, color="#52606D")
+        finish(fig, os.path.join(fdir, f"fig1_horizon_curves_{ds}.png"))
+
+        # figure 2: heatmaps of error by method and window, shortest and longest horizon
+        hs = sorted(d.horizon.unique())
+        picks = [hs[0], hs[-1]] if len(hs) > 1 else hs
+        methods = [m for m in list(EXP_STYLE)[1:] if m in d.method.unique()]
+        fig, axes = plt.subplots(1, len(picks), figsize=(6.2 * len(picks), 0.55 * len(methods) + 1.8),
+                                 squeeze=False, gridspec_kw={"wspace": 0.45})
+        for i_ax, (ax, h) in enumerate(zip(axes[0], picks)):
+            t = d[d.horizon == h].pivot_table(index="method", columns="window", values="mean_error_m").reindex(methods)
+            im = ax.imshow(t.values, cmap="Blues", aspect="auto")
+            lo, hi = float(np.nanmin(t.values)), float(np.nanmax(t.values))
+            for i in range(t.shape[0]):
+                for j in range(t.shape[1]):
+                    v = t.values[i, j]
+                    ax.text(j, i, f"{v:.3f}", ha="center", va="center", fontsize=10,
+                            color="white" if (v - lo) / (hi - lo + 1e-12) > 0.6 else "#1F2933",
+                            weight="bold" if v == lo else "normal")
+            ax.set_xticks(range(t.shape[1]))
+            ax.set_xticklabels([f"{w} rows\n({w * STEP_S:.1f} s)" for w in t.columns])
+            ax.set_yticks(range(len(methods)))
+            ax.set_yticklabels(methods if i_ax == 0 else [])
+            ax.set_xlabel("History window")
+            kind = "Short" if (h == picks[0] and len(picks) > 1) else "Long"
+            ax.set_title(f"{kind} horizon: H = {h} steps ({h * STEP_S:.0f} s)")
+            ax.grid(False)
+            for sp in ax.spines.values():
+                sp.set_visible(False)
+            cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02)
+            cb.set_label("Mean error at step H (m)", fontsize=9)
+            cb.outline.set_visible(False)
+        fig.suptitle(f"{name}: does a longer history window change the error?", y=1.04, fontsize=13,
+                     weight="bold", color="#102A43")
+        fig.text(0.5, -0.12, "Each cell: mean error at step H on the same test rows. Bold = lowest in that panel. "
+                 "RAG has no window, so its row is constant. Color scale is per panel.",
+                 ha="center", fontsize=9.5, color="#52606D")
+        finish(fig, os.path.join(fdir, f"fig2_window_effect_{ds}.png"))
+
+
+def window_experiment(args):
+    global EPOCHS, SEEDS
+    out = args.exp_out
+    if args.quick:                                     # code check only: numbers are NOT results
+        EPOCHS, SEEDS = 3, 1
+        out = out + "_QUICK_TEST"
+    if not args.plot_only:
+        results, comps, avail = exp_load(out)
+        if results:
+            print(f"resuming: {len(results)} result rows already in {out}/")
+        for name in args.datasets:
+            exp_dataset(name, sorted(args.windows), args.horizons, out, results, comps, avail)
+        exp_summary(out)
+    exp_figures(out, quick=args.quick)
+
+
 # ---- main -------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description="Pedestrian position prediction for one ETH/UCY dataset.")
-    ap.add_argument("path", help="raw data file, e.g. raw/eth/test/biwi_eth.txt")
-    ap.add_argument("name", help="dataset name used for the output folder, e.g. eth")
+    ap.add_argument("path", nargs="?", help="raw data file, e.g. raw/eth/test/biwi_eth.txt")
+    ap.add_argument("name", nargs="?", help="dataset name used for the output folder, e.g. eth")
     ap.add_argument("--no-lstm", action="store_true", help="skip the four recurrent networks")
     ap.add_argument("--sweep", action="store_true",
                     help="optional diagnostic: K curve on test rows and random-split leakage check")
     ap.add_argument("--horizon", type=int, default=HORIZON, help="steps ahead to predict (default 5)")
+    exp = ap.add_argument_group("window x horizon experiment (no path or name needed)")
+    exp.add_argument("--window-experiment", action="store_true",
+                     help="run the history window x horizon experiment and draw its figures")
+    exp.add_argument("--datasets", nargs="+", default=list(EXP_DATASETS), choices=list(EXP_DATASETS))
+    exp.add_argument("--windows", nargs="+", type=int, default=EXP_WINDOWS)
+    exp.add_argument("--horizons", nargs="+", type=int, default=EXP_HORIZONS)
+    exp.add_argument("--exp-out", default=EXP_OUT, help="output folder (default results_window_horizon)")
+    exp.add_argument("--plot-only", action="store_true", help="only redraw the figures from saved results")
+    exp.add_argument("--quick", action="store_true", help="code check only: 3 epochs, 1 seed (NOT results)")
     args = ap.parse_args()
+    if args.window_experiment:
+        window_experiment(args)
+        return
+    if not (args.path and args.name):
+        ap.error("path and name are required (or use --window-experiment)")
     root = f"results_h{args.horizon}"
     outdir = f"{root}/{args.name}"
     os.makedirs(outdir, exist_ok=True)
@@ -367,16 +679,11 @@ def main():
     peds = test["ped"].values
     rng = np.random.default_rng(0)
 
-    # step 5a: K sweep on validation people, then the retrieval index used by RAG
+    # step 5a: K sweep on validation people
     k_best, curve = choose_k(train)
     curve.to_csv(os.path.join(outdir, "ksweep.csv"), index=False)
     print(f"[step 5] K sweep on validation people: best K = {k_best} "
           f"(validation error {curve.mean_val_error_m.iloc[k_best - 1]:.4f} m)")
-    scaler_all = StandardScaler().fit(train[SOCIAL].values)
-    index_all = NearestNeighbors(n_neighbors=k_best).fit(scaler_all.transform(train[SOCIAL].values))
-    with open(os.path.join(outdir, "retrieval_index.pkl"), "wb") as f:
-        pickle.dump({"scaler": scaler_all, "index": index_all, "features": SOCIAL,
-                     "k": k_best}, f)
 
     # steps 5-7: predicted residuals for every method
     preds = {
