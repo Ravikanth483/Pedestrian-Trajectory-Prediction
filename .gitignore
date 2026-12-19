@@ -19,3 +19,6 @@ results_h1/
 
 # Quick code checks of the window experiment (--quick): not results
 *_QUICK_TEST/
+
+# Personal study notes, not part of the code
+Statistics_and_Ksweep_Study_Notes.pdf

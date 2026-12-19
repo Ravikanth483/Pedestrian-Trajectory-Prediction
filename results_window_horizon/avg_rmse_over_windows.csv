@@ -1,0 +1,139 @@
+dataset,horizon,method,mean_rmse,sd_rmse,n_windows
+eth,5,Constant velocity,0.9669,0.0,4
+eth,5,LSTM (motion + social),0.8228,0.0021,4
+eth,5,LSTM (motion only),0.83,0.0032,4
+eth,5,RAG,0.8787,0.0,4
+eth,5,RNN (motion + social),0.8297,0.0054,4
+eth,5,RNN (motion only),0.7893,0.0053,4
+eth,15,Constant velocity,4.1279,0.0,4
+eth,15,LSTM (motion + social),3.8731,0.0452,4
+eth,15,LSTM (motion only),2.8197,0.085,4
+eth,15,RAG,3.4046,0.0,4
+eth,15,RNN (motion + social),3.4448,0.0391,4
+eth,15,RNN (motion only),2.8186,0.034,4
+hotel,5,Constant velocity,0.4167,0.0,4
+hotel,5,LSTM (motion + social),0.3499,0.0004,4
+hotel,5,LSTM (motion only),0.3434,0.0033,4
+hotel,5,RAG,0.3944,0.0,4
+hotel,5,RNN (motion + social),0.3458,0.0011,4
+hotel,5,RNN (motion only),0.3328,0.0004,4
+hotel,15,Constant velocity,1.1424,0.0,4
+hotel,15,LSTM (motion + social),0.8987,0.0055,4
+hotel,15,LSTM (motion only),0.8302,0.0013,4
+hotel,15,RAG,1.0025,0.0,4
+hotel,15,RNN (motion + social),0.894,0.0032,4
+hotel,15,RNN (motion only),0.8587,0.0064,4
+hotel,25,Constant velocity,1.3912,0.0,4
+hotel,25,LSTM (motion + social),0.9931,0.0215,4
+hotel,25,LSTM (motion only),0.908,0.132,4
+hotel,25,RAG,1.4376,0.0,4
+hotel,25,RNN (motion + social),1.1218,0.062,4
+hotel,25,RNN (motion only),1.3006,0.1002,4
+univ1,5,Constant velocity,0.4336,0.0,4
+univ1,5,LSTM (motion + social),0.4134,0.0005,4
+univ1,5,LSTM (motion only),0.413,0.0001,4
+univ1,5,RAG,0.419,0.0,4
+univ1,5,RNN (motion + social),0.4088,0.0011,4
+univ1,5,RNN (motion only),0.4114,0.0009,4
+univ1,15,Constant velocity,1.9492,0.0,4
+univ1,15,LSTM (motion + social),1.7248,0.0086,4
+univ1,15,LSTM (motion only),1.7335,0.0159,4
+univ1,15,RAG,1.7554,0.0,4
+univ1,15,RNN (motion + social),1.7142,0.0177,4
+univ1,15,RNN (motion only),1.7327,0.0153,4
+univ1,25,Constant velocity,3.7688,0.0,4
+univ1,25,LSTM (motion + social),3.0589,0.0805,4
+univ1,25,LSTM (motion only),3.087,0.0755,4
+univ1,25,RAG,3.1808,0.0,4
+univ1,25,RNN (motion + social),3.0472,0.0784,4
+univ1,25,RNN (motion only),3.0356,0.0978,4
+univ1,35,Constant velocity,5.4055,0.0,4
+univ1,35,LSTM (motion + social),3.929,0.1059,4
+univ1,35,LSTM (motion only),3.6372,0.2282,4
+univ1,35,RAG,4.1177,0.0,4
+univ1,35,RNN (motion + social),3.9232,0.0307,4
+univ1,35,RNN (motion only),3.7733,0.1144,4
+univ1,50,Constant velocity,7.7337,0.0,4
+univ1,50,LSTM (motion + social),4.2961,0.0629,4
+univ1,50,LSTM (motion only),4.1527,0.2252,4
+univ1,50,RAG,5.004,0.0,4
+univ1,50,RNN (motion + social),4.3079,0.1219,4
+univ1,50,RNN (motion only),4.236,0.0909,4
+univ3,5,Constant velocity,0.5406,0.0,4
+univ3,5,LSTM (motion + social),0.5072,0.0009,4
+univ3,5,LSTM (motion only),0.5095,0.0003,4
+univ3,5,RAG,0.5228,0.0,4
+univ3,5,RNN (motion + social),0.504,0.0003,4
+univ3,5,RNN (motion only),0.5009,0.0014,4
+univ3,15,Constant velocity,2.3274,0.0,4
+univ3,15,LSTM (motion + social),2.1276,0.0099,4
+univ3,15,LSTM (motion only),2.1112,0.0321,4
+univ3,15,RAG,2.1125,0.0,4
+univ3,15,RNN (motion + social),2.0712,0.0186,4
+univ3,15,RNN (motion only),2.0801,0.0117,4
+univ3,25,Constant velocity,4.2607,0.0,4
+univ3,25,LSTM (motion + social),3.5629,0.0915,4
+univ3,25,LSTM (motion only),3.4881,0.1566,4
+univ3,25,RAG,3.7151,0.0,4
+univ3,25,RNN (motion + social),3.5866,0.019,4
+univ3,25,RNN (motion only),3.4735,0.1386,4
+univ3,35,Constant velocity,6.2051,0.0,4
+univ3,35,LSTM (motion + social),4.656,0.1758,4
+univ3,35,LSTM (motion only),4.3566,0.215,4
+univ3,35,RAG,4.9451,0.0,4
+univ3,35,RNN (motion + social),4.6232,0.0898,4
+univ3,35,RNN (motion only),4.4,0.099,4
+univ3,50,Constant velocity,9.6084,0.0,4
+univ3,50,LSTM (motion + social),4.5608,0.2965,4
+univ3,50,LSTM (motion only),5.4347,0.1145,4
+univ3,50,RAG,6.5528,0.0,4
+univ3,50,RNN (motion + social),5.145,0.0436,4
+univ3,50,RNN (motion only),5.1404,0.1748,4
+zara1,5,Constant velocity,0.4093,0.0,4
+zara1,5,LSTM (motion + social),0.3888,0.0011,4
+zara1,5,LSTM (motion only),0.3808,0.0014,4
+zara1,5,RAG,0.4033,0.0,4
+zara1,5,RNN (motion + social),0.3874,0.0001,4
+zara1,5,RNN (motion only),0.3853,0.0006,4
+zara1,15,Constant velocity,1.7739,0.0,4
+zara1,15,LSTM (motion + social),1.6156,0.0026,4
+zara1,15,LSTM (motion only),1.4777,0.0067,4
+zara1,15,RAG,1.6649,0.0,4
+zara1,15,RNN (motion + social),1.5271,0.0032,4
+zara1,15,RNN (motion only),1.4638,0.0076,4
+zara1,25,Constant velocity,4.1606,0.0,4
+zara1,25,LSTM (motion + social),3.9708,0.0032,4
+zara1,25,LSTM (motion only),3.2914,0.0477,4
+zara1,25,RAG,3.7047,0.0,4
+zara1,25,RNN (motion + social),3.4486,0.0044,4
+zara1,25,RNN (motion only),3.2046,0.0985,4
+zara1,35,Constant velocity,7.4929,0.0,4
+zara1,35,LSTM (motion + social),7.3879,0.001,4
+zara1,35,LSTM (motion only),6.6378,0.0328,4
+zara1,35,RAG,6.5005,0.0,4
+zara1,35,RNN (motion + social),6.904,0.0086,4
+zara1,35,RNN (motion only),6.6948,0.0029,4
+zara2,5,Constant velocity,0.3633,0.0,4
+zara2,5,LSTM (motion + social),0.3215,0.0004,4
+zara2,5,LSTM (motion only),0.318,0.0014,4
+zara2,5,RAG,0.3591,0.0,4
+zara2,5,RNN (motion + social),0.3273,0.0015,4
+zara2,5,RNN (motion only),0.3225,0.0019,4
+zara2,15,Constant velocity,1.456,0.0,4
+zara2,15,LSTM (motion + social),1.1465,0.0058,4
+zara2,15,LSTM (motion only),1.1011,0.0083,4
+zara2,15,RAG,1.2624,0.0,4
+zara2,15,RNN (motion + social),1.1468,0.003,4
+zara2,15,RNN (motion only),1.0932,0.0139,4
+zara2,25,Constant velocity,2.5596,0.0,4
+zara2,25,LSTM (motion + social),2.1322,0.2983,4
+zara2,25,LSTM (motion only),1.6075,0.0314,4
+zara2,25,RAG,2.068,0.0,4
+zara2,25,RNN (motion + social),1.7672,0.0961,4
+zara2,25,RNN (motion only),1.5298,0.0489,4
+zara2,35,Constant velocity,3.8013,0.0,4
+zara2,35,LSTM (motion + social),2.5111,0.2151,4
+zara2,35,LSTM (motion only),1.8275,0.0132,4
+zara2,35,RAG,2.5517,0.0,4
+zara2,35,RNN (motion + social),1.8957,0.0109,4
+zara2,35,RNN (motion only),1.7742,0.084,4

@@ -1,0 +1,61 @@
+horizon,n_datasets,method_A,method_B,mean_A,mean_B,mean_diff_A_minus_B,A_lower_in,t,p,significant
+5,6,RNN (motion only),LSTM (motion only),0.457,0.4658,-0.0088,4/6,-1.2742,0.2586,NO
+5,6,RNN (motion + social),LSTM (motion + social),0.4672,0.4673,-0.0001,4/6,-0.0479,0.9636,NO
+5,6,RNN (motion only),RNN (motion + social),0.457,0.4672,-0.0101,5/6,-1.5856,0.1737,NO
+5,6,LSTM (motion only),LSTM (motion + social),0.4658,0.4673,-0.0015,4/6,-0.6322,0.555,NO
+5,6,RNN (motion only),LSTM (motion + social),0.457,0.4673,-0.0102,5/6,-1.9315,0.1113,NO
+5,6,LSTM (motion only),RNN (motion + social),0.4658,0.4672,-0.0014,3/6,-0.5711,0.5926,NO
+5,6,RNN (motion only),Constant velocity,0.457,0.5217,-0.0647,6/6,-2.6579,0.045,YES
+5,6,LSTM (motion only),Constant velocity,0.4658,0.5217,-0.0559,6/6,-3.1259,0.0261,YES
+5,6,RNN (motion + social),Constant velocity,0.4672,0.5217,-0.0546,6/6,-3.0307,0.0291,YES
+5,6,LSTM (motion + social),Constant velocity,0.4673,0.5217,-0.0545,6/6,-2.8288,0.0367,YES
+5,6,RNN (motion only),RAG,0.457,0.4962,-0.0392,6/6,-3.1051,0.0267,YES
+5,6,LSTM (motion only),RAG,0.4658,0.4962,-0.0304,6/6,-3.8951,0.0115,YES
+5,6,RNN (motion + social),RAG,0.4672,0.4962,-0.029,6/6,-4.2137,0.0084,YES
+5,6,LSTM (motion + social),RAG,0.4673,0.4962,-0.029,6/6,-3.5675,0.0161,YES
+5,6,RAG,Constant velocity,0.4962,0.5217,-0.0255,6/6,-1.9858,0.1038,NO
+15,6,RNN (motion only),LSTM (motion only),1.6745,1.6789,-0.0044,5/6,-0.5437,0.61,NO
+15,6,RNN (motion + social),LSTM (motion + social),1.7997,1.8977,-0.098,5/6,-1.4509,0.2065,NO
+15,6,RNN (motion only),RNN (motion + social),1.6745,1.7997,-0.1251,4/6,-1.2376,0.2708,NO
+15,6,LSTM (motion only),LSTM (motion + social),1.6789,1.8977,-0.2188,5/6,-1.301,0.25,NO
+15,6,RNN (motion only),LSTM (motion + social),1.6745,1.8977,-0.2232,5/6,-1.3313,0.2406,NO
+15,6,LSTM (motion only),RNN (motion + social),1.6789,1.7997,-0.1208,4/6,-1.1809,0.2907,NO
+15,6,RNN (motion only),Constant velocity,1.6745,2.1295,-0.4549,6/6,-2.6432,0.0458,YES
+15,6,LSTM (motion only),Constant velocity,1.6789,2.1295,-0.4506,6/6,-2.6047,0.048,YES
+15,6,RNN (motion + social),Constant velocity,1.7997,2.1295,-0.3298,6/6,-4.6152,0.0058,YES
+15,6,LSTM (motion + social),Constant velocity,1.8977,2.1295,-0.2318,6/6,-11.0545,0.0001,YES
+15,6,RNN (motion only),RAG,1.6745,1.867,-0.1925,6/6,-2.2885,0.0708,NO
+15,6,LSTM (motion only),RAG,1.6789,1.867,-0.1882,6/6,-2.1925,0.0798,NO
+15,6,RNN (motion + social),RAG,1.7997,1.867,-0.0674,5/6,-2.4935,0.0549,NO
+15,6,LSTM (motion + social),RAG,1.8977,1.867,0.0306,4/6,0.3414,0.7467,NO
+15,6,RAG,Constant velocity,1.867,2.1295,-0.2624,6/6,-2.8045,0.0378,YES
+25,5,RNN (motion only),LSTM (motion only),2.5088,2.4764,0.0324,4/5,0.3566,0.7394,NO
+25,5,RNN (motion + social),LSTM (motion + social),2.5943,2.7436,-0.1493,3/5,-1.1959,0.2978,NO
+25,5,RNN (motion only),RNN (motion + social),2.5088,2.5943,-0.0855,4/5,-1.0843,0.3392,NO
+25,5,LSTM (motion only),LSTM (motion + social),2.4764,2.7436,-0.2672,4/5,-1.9044,0.1296,NO
+25,5,RNN (motion only),LSTM (motion + social),2.5088,2.7436,-0.2347,4/5,-1.1907,0.2996,NO
+25,5,LSTM (motion only),RNN (motion + social),2.4764,2.5943,-0.1179,4/5,-2.7138,0.0533,NO
+25,5,RNN (motion only),Constant velocity,2.5088,3.2282,-0.7194,5/5,-4.3284,0.0124,YES
+25,5,LSTM (motion only),Constant velocity,2.4764,3.2282,-0.7518,5/5,-9.274,0.0008,YES
+25,5,RNN (motion + social),Constant velocity,2.5943,3.2282,-0.6339,5/5,-6.808,0.0024,YES
+25,5,LSTM (motion + social),Constant velocity,2.7436,3.2282,-0.4846,5/5,-4.9224,0.0079,YES
+25,5,RNN (motion only),RAG,2.5088,2.8212,-0.3124,5/5,-3.6084,0.0226,YES
+25,5,LSTM (motion only),RAG,2.4764,2.8212,-0.3448,5/5,-4.292,0.0127,YES
+25,5,RNN (motion + social),RAG,2.5943,2.8212,-0.227,5/5,-5.6215,0.0049,YES
+25,5,LSTM (motion + social),RAG,2.7436,2.8212,-0.0777,3/5,-0.656,0.5476,NO
+25,5,RAG,Constant velocity,2.8212,3.2282,-0.4069,4/5,-3.5214,0.0244,YES
+35,4,RNN (motion only),LSTM (motion only),4.1606,4.1148,0.0458,1/4,1.1788,0.3235,NO
+35,4,RNN (motion + social),LSTM (motion + social),4.3365,4.621,-0.2845,4/4,-1.8292,0.1648,NO
+35,4,RNN (motion only),RNN (motion + social),4.1606,4.3365,-0.1759,4/4,-7.2924,0.0053,YES
+35,4,LSTM (motion only),LSTM (motion + social),4.1148,4.621,-0.5062,4/4,-4.1365,0.0256,YES
+35,4,RNN (motion only),LSTM (motion + social),4.1606,4.621,-0.4604,4/4,-3.0969,0.0534,NO
+35,4,LSTM (motion only),RNN (motion + social),4.1148,4.3365,-0.2217,4/4,-4.3153,0.0229,YES
+35,4,RNN (motion only),Constant velocity,4.1606,5.7262,-1.5656,4/4,-5.8353,0.01,YES
+35,4,LSTM (motion only),Constant velocity,4.1148,5.7262,-1.6114,4/4,-6.3035,0.0081,YES
+35,4,RNN (motion + social),Constant velocity,4.3365,5.7262,-1.3897,4/4,-4.9313,0.016,YES
+35,4,LSTM (motion + social),Constant velocity,4.621,5.7262,-1.1052,4/4,-3.2715,0.0467,YES
+35,4,RNN (motion only),RAG,4.1606,4.5287,-0.3682,3/4,-1.7758,0.1738,NO
+35,4,LSTM (motion only),RAG,4.1148,4.5287,-0.4139,3/4,-2.174,0.118,NO
+35,4,RNN (motion + social),RAG,4.3365,4.5287,-0.1922,3/4,-0.8693,0.4486,NO
+35,4,LSTM (motion + social),RAG,4.621,4.5287,0.0923,3/4,0.3418,0.755,NO
+35,4,RAG,Constant velocity,4.5287,5.7262,-1.1974,4/4,-17.3988,0.0004,YES

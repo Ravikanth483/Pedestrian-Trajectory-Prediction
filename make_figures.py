@@ -307,7 +307,7 @@ ax.axis("off")
 w, h = 2.3, 0.95
 top = [("1. Load & clean", "drop empty / repeated rows"), ("2. Groups", "DBSCAN per frame\neps 1.5 m, min 2"),
        ("3. Features", "velocity, speed, direction,\ngroup size, IN/EX forces"),
-       ("4. Target & split", "position 5 steps ahead,\nresidual; split by person")]
+       ("4. Target & split", "position H steps ahead,\nresidual; split by person")]
 xs = [0.05, 2.55, 5.05, 7.55]
 for x, (t, s) in zip(xs, top):
     box(ax, x, 4.3, w, h, t, s)
@@ -321,8 +321,10 @@ for x, (t, s, c) in zip(xs2, middle):
     box(ax, x, 2.55, w, h, t, s, fc="#fbfaf7", ec=c)
     arrow(ax, 8.7, 4.3, x + w / 2, 2.55 + h)
     arrow(ax, x + w / 2, 2.55, 5.0, 1.55)
-box(ax, 2.4, 0.55, 5.2, 1.0, "8. Evaluation", "error at step 5 (FDE@5), RMSE; 95% CI by bootstrapping people")
-ax.text(5, 0.15, "Predicted position at step 5 = current position + CV guess + predicted residual",
+box(ax, 2.4, 0.55, 5.2, 1.0, "8. Evaluation",
+    "error at step H (mean error), RMSE; 95% CI by bootstrapping people;\n"
+    "paired t-test across datasets on window-averaged RMSE")
+ax.text(5, 0.15, "Predicted position at step H = current position + CV guess + predicted residual",
         ha="center", fontsize=9, color=INK, style="italic")
 save(fig, "Diagram_1_pipeline.png")
 

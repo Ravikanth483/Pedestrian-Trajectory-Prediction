@@ -39,10 +39,9 @@ Main findings:
 
 | Path | What it is |
 |---|---|
-| `run_dataset.py` | The whole pipeline for one dataset: cleaning, DBSCAN groups, motion and social features, 5-step target, person split, RAG with K sweep, CV, the four networks, evaluation with bootstrap intervals |
+| `run_dataset.py` | The whole pipeline for one dataset: cleaning, DBSCAN groups, motion and social features, H-step target, person split, RAG with K sweep, CV, the four networks, evaluation with bootstrap intervals |
 | `make_figures.py` | Every figure and diagram in the report, made from the files in `results_h5/` |
-| `neo4j/load.cypher` | Builds the Neo4j graph from the six `predictions.csv` files |
-| `neo4j/queries.cypher` | Seven queries: checks, one pedestrian's path and final prediction, per-pedestrian summaries |
+| `window_average_stats.py` | Averages RMSE over the four history lengths, draws the per-scene average-RMSE figure, and runs the paired t-tests across scenes |
 | `raw/` | The ETH/UCY annotation files (frame, pedestrian id, x, y) |
 | `results_h5/` | Outputs of the final run (one folder per dataset plus the combined tables) |
 | `results_window_horizon/` | Outputs of the history window x horizon experiment (see below) |
@@ -115,19 +114,25 @@ Findings:
 - Some cells have few test pedestrians (for example Hotel at 25 steps: 5), and many tests are made
   (368), so single significant cells should be read with caution.
 
-## Neo4j (storing and viewing the predictions)
+## Paired t-tests across scenes
 
-Neo4j is used only to store and query the final predictions. It plays no part in training or evaluation.
+`window_average_stats.py` reads `results_window_horizon/results_comparison.csv` and writes:
 
-1. In Neo4j Desktop, create and start an instance.
-2. Copy the `results_h5` folder into the instance's `import` folder.
-3. Run `neo4j/load.cypher` in Query. It expects these node counts:
-   - Dataset 6
-   - Method 6
-   - Pedestrian 373
-   - Position 12,904
-   - Prediction 66,492
-4. Run the queries in `neo4j/queries.cypher` one at a time.
+- `results_window_horizon/avg_rmse_over_windows.csv` - each method's RMSE averaged over N = 8, 16, 32 and 64,
+  one row per scene and horizon.
+- `results_window_horizon/paired_ttest_results.csv` - 15 method comparisons x 4 horizons = 60 paired t-tests
+  (`scipy.stats.ttest_rel`), with the scenes as the paired units. H = 50 is left out: only two scenes reach it.
+- `results_window_horizon/figures/fig3_avg_rmse_all_datasets.png` - average RMSE against horizon, one panel per
+  scene, with +/-1 SD over the four windows.
+
+Run it after `run_dataset.py` has produced `results_comparison.csv`:
+
+```
+python window_average_stats.py
+```
+
+Findings: the networks beat constant velocity significantly at every horizon; no test separates RNN from LSTM;
+motion-only beats motion+social significantly at H = 35.
 
 ## Data
 
