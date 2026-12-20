@@ -503,15 +503,13 @@ def exp_summary(out):
 
 # figures for the experiment (300 dpi PNGs in <out>/figures)
 EXP_STYLE = {
-    "Constant velocity":      dict(color="#9AA5B1", marker=None, ls=":",  label="Constant velocity (reference)"),
+    "Constant velocity":      dict(color="#9AA5B1", marker=None, ls="-",  label="Constant velocity (reference)"),
     "RAG":                    dict(color="#E69F00", marker="s",  ls="-",  label="RAG"),
     "RNN (motion only)":      dict(color="#0072B2", marker="o",  ls="-",  label="RNN (motion only)"),
-    "RNN (motion + social)":  dict(color="#56B4E9", marker="o",  ls="--", label="RNN (motion + social)"),
+    "RNN (motion + social)":  dict(color="#56B4E9", marker="o",  ls="-",  label="RNN (motion + social)"),
     "LSTM (motion only)":     dict(color="#882255", marker="^",  ls="-",  label="LSTM (motion only)"),
-    "LSTM (motion + social)": dict(color="#CC79A7", marker="^",  ls="--", label="LSTM (motion + social)"),
+    "LSTM (motion + social)": dict(color="#CC79A7", marker="^",  ls="-",  label="LSTM (motion + social)"),
 }
-EXP_STAR = {"RNN (motion only) vs LSTM (motion only)": "#1F2933",
-            "RNN (motion + social) vs LSTM (motion + social)": "#9AA5B1"}
 EXP_NAMES = {"eth": "ETH", "hotel": "Hotel", "univ1": "Univ1", "univ3": "Univ3", "zara1": "Zara1", "zara2": "Zara2"}
 STEP_S = 0.4                                            # one step = 0.4 s
 
@@ -540,7 +538,7 @@ def exp_figures(out, quick=False):
     for ds in r.dataset.unique():
         d = r[r.dataset == ds]
         name = EXP_NAMES.get(ds, ds)
-        # figure 1: error vs horizon, one panel per window; stars = RNN and LSTM really differ
+        # figure 1: error vs horizon, one panel per window
         windows = sorted(d.window.unique())
         fig, axes = plt.subplots(1, len(windows), figsize=(4.3 * len(windows), 4.6), sharey=True, squeeze=False)
         for ax, w in zip(axes[0], windows):
@@ -550,14 +548,6 @@ def exp_figures(out, quick=False):
                 if len(s):
                     ax.plot(s.horizon, s.mean_error_m, color=st["color"], marker=st["marker"], ls=st["ls"],
                             lw=1.4 if m == "Constant velocity" else 2, ms=6, label=st["label"])
-            if c is not None:
-                for k, (comp, col) in enumerate(EXP_STAR.items()):
-                    pair = comp.split(" vs ")
-                    for _, row in c[(c.dataset == ds) & (c.window == w) & (c.comparison == comp)
-                                    & (c.real == "YES")].iterrows():
-                        y = dw[(dw.horizon == row.horizon) & dw.method.isin(pair)].mean_error_m.max()
-                        ax.annotate("*", (row.horizon, y), textcoords="offset points", xytext=(-4 + 8 * k, 6),
-                                    ha="center", fontsize=15, color=col, weight="bold")
             ax.set_title(f"History window: {w} rows ({w * STEP_S:.1f} s)")
             ax.set_xlabel(f"Prediction horizon H (steps; 1 step = {STEP_S} s)")
             ax.set_xticks(sorted(d.horizon.unique()))
@@ -566,9 +556,8 @@ def exp_figures(out, quick=False):
         fig.legend(h_, lab, loc="upper center", ncol=6, bbox_to_anchor=(0.5, 1.03), fontsize=10)
         fig.suptitle(f"{name}: error vs horizon for each history window", y=1.1, fontsize=13,
                      weight="bold", color="#102A43")
-        fig.text(0.5, -0.05, "RNN and LSTM really differ at that horizon (95% interval over test pedestrians "
-                 "excludes 0): black * = motion only, gray * = motion + social. Missing points: fewer than "
-                 f"{EXP_MIN_TEST_PEOPLE} test pedestrians.", ha="center", fontsize=9.5, color="#52606D")
+        fig.text(0.5, -0.05, f"Missing points: fewer than {EXP_MIN_TEST_PEOPLE} test pedestrians.",
+                 ha="center", fontsize=9.5, color="#52606D")
         finish(fig, os.path.join(fdir, f"fig1_horizon_curves_{ds}.png"))
 
         # figure 2: heatmaps of error by method and window, shortest and longest horizon
