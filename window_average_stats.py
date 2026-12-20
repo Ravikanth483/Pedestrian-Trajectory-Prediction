@@ -42,10 +42,10 @@ PAIRS = ([("RNN (motion only)", "LSTM (motion only)"),
 
 STYLE = [("LSTM (motion only)", "LSTM (motion only)", "#d55e00", "-", "o"),
          ("RNN (motion only)", "RNN (motion only)", "#0072b2", "-", "s"),
-         ("LSTM (motion + social)", "LSTM (motion + social)", "#cc79a7", "--", "o"),
-         ("RNN (motion + social)", "RNN (motion + social)", "#56b4e9", "--", "s"),
+         ("LSTM (motion + social)", "LSTM (motion + social)", "#cc79a7", "-", "o"),
+         ("RNN (motion + social)", "RNN (motion + social)", "#56b4e9", "-", "s"),
          ("RAG", "RAG-kNN", "#e69f00", "-", "^"),
-         ("Constant velocity", "Constant velocity", "#555555", ":", "D")]
+         ("Constant velocity", "Constant velocity", "#555555", "-", "D")]
 NAMES = {"eth": "ETH", "hotel": "Hotel", "univ1": "Univ1", "univ3": "Univ3", "zara1": "Zara1", "zara2": "Zara2"}
 
 
